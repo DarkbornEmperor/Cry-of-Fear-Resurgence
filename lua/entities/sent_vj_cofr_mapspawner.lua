@@ -191,8 +191,8 @@ function ENT:Initialize()
     self.COFR_SpawnDistance = GetConVar("VJ_COFR_MapSpawner_SpawnMax"):GetInt()
     self.COFR_SpawnDistanceClose = GetConVar("VJ_COFR_MapSpawner_SpawnMin"):GetInt()
     self.COFR_HordeChance = GetConVar("VJ_COFR_MapSpawner_HordeChance"):GetInt()
-    self.COFR_HordeCooldownMin = GetConVar("VJ_COFR_MapSpawner_HordeCooldownMin"):GetInt()
-    self.COFR_HordeCooldownMax = GetConVar("VJ_COFR_MapSpawner_HordeCooldownMax"):GetInt()
+    self.COFR_HordeCooldownMin = GetConVar("VJ_COFR_MapSpawner_HordeCooldownMin"):GetFloat()
+    self.COFR_HordeCooldownMax = GetConVar("VJ_COFR_MapSpawner_HordeCooldownMax"):GetFloat()
     self.COFR_MaxMonster = GetConVar("VJ_COFR_MapSpawner_MaxMon"):GetInt()
     self.COFR_MaxHordeSpawn = GetConVar("VJ_COFR_MapSpawner_HordeCount"):GetInt()
     self.tbl_SpawnedNPCs = {}
@@ -386,8 +386,8 @@ function ENT:Think()
         self.COFR_SpawnDistance = GetConVar("VJ_COFR_MapSpawner_SpawnMax"):GetInt()
         self.COFR_SpawnDistanceClose = GetConVar("VJ_COFR_MapSpawner_SpawnMin"):GetInt()
         self.COFR_HordeChance = GetConVar("VJ_COFR_MapSpawner_HordeChance"):GetInt()
-        self.COFR_HordeCooldownMin = GetConVar("VJ_COFR_MapSpawner_HordeCooldownMin"):GetInt()
-        self.COFR_HordeCooldownMax = GetConVar("VJ_COFR_MapSpawner_HordeCooldownMax"):GetInt()
+        self.COFR_HordeCooldownMin = GetConVar("VJ_COFR_MapSpawner_HordeCooldownMin"):GetFloat()
+        self.COFR_HordeCooldownMax = GetConVar("VJ_COFR_MapSpawner_HordeCooldownMax"):GetFloat()
         self.COFR_MaxMonster = GetConVar("VJ_COFR_MapSpawner_MaxMon"):GetInt()
         self.COFR_MaxHordeSpawn = GetConVar("VJ_COFR_MapSpawner_HordeCount"):GetInt()
         //self.AI_RefreshTime = GetConVar("VJ_COFR_MapSpawner_RefreshRate"):GetInt()
@@ -409,7 +409,7 @@ function ENT:Think()
                         sdTarg:Spawn()
                         local ambientSd = CreateSound(sdTarg, pickAmbient)
                         if ambientSd then
-                            ambientSd:SetSoundLevel(GetConVar("VJ_COFR_MapSpawner_AmbienceVolume"):GetInt())
+                            ambientSd:SetSoundLevel(GetConVar("VJ_COFR_MapSpawner_AmbienceVolume"):GetFloat())
                             ambientSd:Play()
                             self.COFR_Ambient = ambientSd
                             timer.Simple(SoundDuration(pickAmbient), function() if IsValid(sdTarg) then sdTarg:Remove() end end)
@@ -426,7 +426,7 @@ function ENT:Think()
                         sdTarg:Spawn()
                         local ambientSd = CreateSound(sdTarg, pickAmbient)
                         if ambientSd then
-                            ambientSd:SetSoundLevel(GetConVar("VJ_COFR_MapSpawner_AmbienceVolume"):GetInt())
+                            ambientSd:SetSoundLevel(GetConVar("VJ_COFR_MapSpawner_AmbienceVolume"):GetFloat())
                             ambientSd:Play()
                             self.COFR_Ambient = ambientSd
                             timer.Simple(SoundDuration(pickAmbient), function() if IsValid(sdTarg) then sdTarg:Remove() end end)
@@ -516,7 +516,7 @@ function ENT:Think()
         if curTime > self.NextMonsterSpawnTime then
             if #self.tbl_SpawnedNPCs >= self.COFR_MaxMonster - self.COFR_MaxHordeSpawn then return end -- Makes sure that we can at least spawn a mob when it's time
             self:SpawnMonster(self:PickMonster((GetConVar("VJ_COFR_MapSpawner_CustomCampaign"):GetInt() == 1 && VJ.PICK({self.MonsterCustom, self.Monster})) or self.Monster), self:FindSpawnPosition(false))
-            self.NextMonsterSpawnTime = curTime + math_rand(GetConVar("VJ_COFR_MapSpawner_DelayMin"):GetInt(), GetConVar("VJ_COFR_MapSpawner_DelayMax"):GetInt())
+            self.NextMonsterSpawnTime = curTime + math_rand(GetConVar("VJ_COFR_MapSpawner_DelayMin"):GetFloat(), GetConVar("VJ_COFR_MapSpawner_DelayMax"):GetFloat())
         end
 
         if GetConVar("VJ_COFR_MapSpawner_Boss"):GetInt() == 1 then
@@ -552,7 +552,7 @@ function ENT:DoMusic(stop)
                 local pickMusic = VJ.PICK(music)
                 local musicSd = CreateSound(v, pickMusic)
                 if musicSd then
-                    musicSd:SetSoundLevel(GetConVar("VJ_COFR_MapSpawner_MusicVolume"):GetInt())
+                    musicSd:SetSoundLevel(GetConVar("VJ_COFR_MapSpawner_MusicVolume"):GetFloat())
                     musicSd:Play()
                     self.COFR_Music = musicSd
                     timer.Simple(SoundDuration(pickMusic), function() if IsValid(self) && self.DidStartMusic then self.DidStartMusic = false end end)
