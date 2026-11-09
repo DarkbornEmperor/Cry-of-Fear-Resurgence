@@ -248,6 +248,8 @@ end
 function ENT:OnRangeAttackExecute(status, enemy, projectile)
     if status == "Init" then
         local attPos = self:GetAttachment(self:LookupAttachment("muzzle")).Pos
+        local aimPos = (self:GetAimPosition(enemy, attPos, 0) - attPos):Angle():Forward()
+        local spread = self.GetAimSpread(self, enemy, aimPos, 1)
         if self.Suicider_Glock then
             VJ.EmitSound(self, self.SoundTbl_Glock)
         elseif self.Suicider_P345 then
@@ -258,18 +260,13 @@ function ENT:OnRangeAttackExecute(status, enemy, projectile)
             if self.Suicider_Ammo <= 1 && !self.Suicider_Suicide then self:Suicide() end
         end
         self:FireBullets({
-            Attacker = self,
-            Num = 1,
             Src = attPos,
-            Dir = (self:GetAimPosition(enemy, attPos, 0) - attPos):Angle():Forward(),
-            Spread = Vector(0.1, 0.1, 0),
+            Dir = aimPos,
+            Spread = Vector(spread, spread, 0),
             TracerName = "VJ_COFR_Tracer",
-            Tracer = 1,
             Damage = self:ScaleByDifficulty(self.SuiciderDamage),
             Force = 5,
-            AmmoType = "Pistol",
-            Distance = 2048,
-            HullSize = 1
+            AmmoType = "Pistol"
         })
         self:FireFX()
         return true

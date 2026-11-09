@@ -389,38 +389,31 @@ end
 function ENT:OnRangeAttackExecute(status, enemy, projectile)
     if status == "Init" then
         local attPos = self:GetAttachment(self:LookupAttachment(self.BookSimon_MuzzleAttach)).Pos
+        local aimPos = (self:GetAimPosition(enemy, attPos, 0) - attPos):Angle():Forward()
+        local spread = self.GetAimSpread(self, enemy, aimPos, 1)
         if self.BookSimon_Shotgun then
             VJ.EmitSound(self, self.SoundTbl_Shotgun)
             timer.Simple(0.5, function() if IsValid(self) then self.Shotgun_Pump = VJ.EmitSound(self, self.SoundTbl_ShotgunPump, 75, 100) end end)
             self:FireBullets({
-                Attacker = self,
                 Num = 6,
                 Src = attPos,
-                Dir = (self:GetAimPosition(enemy, attPos, 0) - attPos):Angle():Forward(),
-                Spread = Vector(0.1, 0.1, 0),
+                Dir = aimPos,
+                Spread = Vector(spread, spread, 0),
                 TracerName = "VJ_COFR_Tracer",
-                Tracer = 1,
                 Damage = self:ScaleByDifficulty(5),
                 Force = 1,
-                AmmoType = "Buckshot",
-                Distance = 2048,
-                HullSize = 1
+                AmmoType = "Buckshot"
             })
         elseif self.BookSimon_Glock then
             VJ.EmitSound(self, self.SoundTbl_Glock)
             self:FireBullets({
-                Attacker = self,
-                Num = 1,
                 Src = attPos,
-                Dir = (self:GetAimPosition(enemy, attPos, 0) - attPos):Angle():Forward(),
-                Spread = Vector(0.1, 0.1, 0),
+                Dir = aimPos,
+                Spread = Vector(spread, spread, 0),
                 TracerName = "VJ_COFR_Tracer",
-                Tracer = 1,
                 Damage = self:ScaleByDifficulty(13),
                 Force = 5,
-                AmmoType = "Pistol",
-                Distance = 2048,
-                HullSize = 1
+                AmmoType = "Pistol"
             })
         elseif self.BookSimon_TMP then
             local curTime = CurTime()
@@ -432,34 +425,23 @@ function ENT:OnRangeAttackExecute(status, enemy, projectile)
                 self.TMPLoop:Play()
             end
             self:FireBullets({
-                Attacker = self,
-                Num = 1,
                 Src = attPos,
-                Dir = (self:GetAimPosition(enemy, attPos, 0) - attPos):Angle():Forward(),
-                Spread = Vector(0.1, 0.1, 0),
+                Dir = aimPos,
+                Spread = Vector(spread, spread, 0),
                 TracerName = "VJ_COFR_Tracer",
-                Tracer = 1,
                 Damage = self:ScaleByDifficulty(7),
                 Force = 5,
-                AmmoType = "SMG1",
-                Distance = 2048,
-                HullSize = 1
+                AmmoType = "SMG1"
             })
         elseif self.BookSimon_M16 then
             VJ.EmitSound(self, self.SoundTbl_M16)
             self:FireBullets({
-                Attacker = self,
-                Num = 1,
                 Src = attPos,
-                Dir = (self:GetAimPosition(enemy, attPos, 0) - attPos):Angle():Forward(),
-                Spread = Vector(0.1, 0.1, 0),
+                Dir = aimPos,
+                Spread = Vector(spread, spread, 0),
                 TracerName = "VJ_COFR_Tracer",
-                Tracer = 1,
                 Damage = self:ScaleByDifficulty(16),
-                Force = 5,
-                AmmoType = "SMG1",
-                Distance = 2048,
-                HullSize = 1
+                Force = 5
             })
         end
         self:FireFX()
