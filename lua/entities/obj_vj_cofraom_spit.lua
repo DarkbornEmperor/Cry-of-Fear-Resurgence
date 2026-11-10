@@ -90,5 +90,4 @@ function ENT:OnDestroy(data, phys)
     spr:SetPos(self:GetPos())
     spr:Spawn()
     spr:Fire("Kill", nil, 0.3)
-    timer.Simple(0.3, function() if IsValid(spr) then spr:Remove() end end)
 end
