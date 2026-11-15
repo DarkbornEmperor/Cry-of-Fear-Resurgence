@@ -12,10 +12,10 @@ local spawnCategory = "CoF Resurgence"
 VJ.AddCategoryInfo(spawnCategory, {Icon = "vj_cofr/icons/cofr.png"})
 
 -- Random & Spawners
-VJ.AddNPC("Monster Map Spawner", "sent_vj_cofr_mapspawner", spawnCategory, {SubCategory = subCategory})
-VJ.AddNPC("Random Monster", "sent_vj_cofr_mon", spawnCategory, {SubCategory = subCategory})
-VJ.AddNPC("Random Monster Spawner", "sent_vj_cofr_mon_sp", spawnCategory, {SubCategory = subCategory})
-VJ.AddNPC("Random Monster Spawner (Single)", "sent_vj_cofr_mon_sinsp", spawnCategory, {SubCategory = subCategory})
+VJ.AddNPC("Monster Map Spawner", "sent_vj_cofr_mapspawner", spawnCategory)
+VJ.AddNPC("Random Monster", "sent_vj_cofr_mon", spawnCategory)
+VJ.AddNPC("Random Monster Spawner", "sent_vj_cofr_mon_sp", spawnCategory)
+VJ.AddNPC("Random Monster Spawner (Single)", "sent_vj_cofr_mon_sinsp", spawnCategory)
 
 -- Enemies
 local subCategory = "Cry of Fear"
