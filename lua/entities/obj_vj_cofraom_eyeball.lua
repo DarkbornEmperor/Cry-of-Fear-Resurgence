@@ -106,8 +106,8 @@ function ENT:Init()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnThink()
-	local curTime = CurTime()
-	if curTime < self.Eyeball_NextThink then return end
+    local curTime = CurTime()
+    if curTime < self.Eyeball_NextThink then return end
     local phys = self:GetPhysicsObject()
     local trackedEnt = self.Track_Ent
     -- Homing Behavior
@@ -127,7 +127,7 @@ function ENT:OnThink()
             self:SetAngles(self:GetVelocity():Angle())
         end
     end
-	self.Eyeball_NextThink = curTime + 0.1
+    self.Eyeball_NextThink = curTime + 0.1
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnCollision(data, phys)
