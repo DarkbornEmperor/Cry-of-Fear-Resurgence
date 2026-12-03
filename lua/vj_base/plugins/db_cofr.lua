@@ -756,10 +756,10 @@ VJ.AddConVar("VJ_COFR_MapSpawner_HordeCooldownMax", 180, bit_bor(FCVAR_ARCHIVE, 
 VJ.AddConVar("VJ_COFR_MapSpawner_DelayMin", 0.85, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
 VJ.AddConVar("VJ_COFR_MapSpawner_DelayMax", 3, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
 
--- Main Configure Menu
 if CLIENT then
+    -- Main Configure Menu
     hook.Add("PopulateToolMenu", "VJ_ADDTOMENU_COFR", function()
-        spawnmenu.AddToolMenuOption("DrVrej", "SNPC Configures", "CoFR - General", "CoFR - General", "", "", function(panel)
+        spawnmenu.AddToolMenuOption("DrVrej", "SNPC Configures", "CoFR - Main", "CoFR - Main", "", "", function(panel)
             panel:AddControl("Button", {Text = "#vjbase.menu.general.reset.everything", Command = "VJ_COFR_SparkFX 0"})
             panel:Help("Client-Side Options:")
             panel:CheckBox("Enable GoldSrc-Style Sparks On Metal Surfaces?", "VJ_COFR_SparkFX")
