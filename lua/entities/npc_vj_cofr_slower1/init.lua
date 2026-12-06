@@ -24,6 +24,7 @@ ENT.FlinchHitGroupMap = {
     {HitGroup = HITGROUP_LEFTLEG, Animation = ACT_FLINCH_LEFTLEG},
     {HitGroup = HITGROUP_RIGHTLEG, Animation = ACT_FLINCH_RIGHTLEG}
 }
+ENT.GibOnDeathFilter = false
 ENT.HasDeathAnimation = true
 ENT.DeathAnimationDecreaseLengthAmount = -1
 ENT.DeathCorpseEntityClass = "prop_vj_animatable"
@@ -216,8 +217,6 @@ function ENT:OnFlinch(dmginfo, hitgroup, status)
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
-local colorRed = VJ.Color2Byte(Color(130, 19, 10))
---
 function ENT:OnDeath(dmginfo, hitgroup, status)
     if status == "Init" then
         VJ_COFR_DeathCode(self)
@@ -233,31 +232,37 @@ function ENT:OnDeath(dmginfo, hitgroup, status)
         if math_random(1,3) == 1 && hitgroup == HITGROUP_HEAD && VJ.AnimExists(self, ACT_DIEVIOLENT) then
             self.AnimTbl_Death = ACT_DIEVIOLENT
         end
-        if GetConVar("VJ_COFR_Slower_HeadGib"):GetInt() == 0 or self.Slower_Type == 1 or self.Slower_Type == 2 or (self.Slower_Type == 3 && self:GetModel() != "models/vj_cofr/cof/slower3_beta.mdl") or self.Slower_Type == 4 or self.Slower_Type == 6 or self.Slower_Type == 7 or self.Slower_Type == 8 or self.Slower_Type == 9 or self.Slower_Type == 10 then return end
-        if hitgroup == HITGROUP_HEAD && dmginfo:GetDamageForce():Length() > 800 then
-            self.HasDeathSounds = false
-            self:RemoveAllDecals()
-            if self.Slower_Skin == 0 then self:SetBodygroup(0,3)
-            elseif self.Slower_Skin == 1 then self:SetBodygroup(0,4)
-            elseif self.Slower_Skin == 2 then self:SetBodygroup(0,5) end
-
-            if self.HasGibOnDeathEffects then
-                local effectData = EffectData()
-                effectData:SetOrigin(self:GetAttachment(self:LookupAttachment("head")).Pos)
-                effectData:SetColor(colorRed)
-                effectData:SetScale(25)
-                util.Effect("VJ_Blood1", effectData)
-                effectData:SetScale(5)
-                effectData:SetFlags(3)
-                effectData:SetColor(0)
-                util.Effect("bloodspray", effectData)
-                util.Effect("bloodspray", effectData)
-            end
-            local att = self:GetAttachment(self:LookupAttachment("head"))
-            ParticleEffect("vj_cofr_blood_red_large", att.Pos, att.Ang)
-            VJ.EmitSound(self, "vj_cofr/cof/baby/b_attack" .. math_random(1,2) .. ".wav", 75, 100)
-        end
     end
+end
+---------------------------------------------------------------------------------------------------------------------------------------------
+local colorRed = VJ.Color2Byte(Color(130, 19, 10))
+--
+function ENT:HandleGibOnDeath(dmginfo, hitgroup)
+    if GetConVar("VJ_COFR_Slower_HeadGib"):GetInt() == 0 or self.Slower_Type == 1 or self.Slower_Type == 2 or (self.Slower_Type == 3 && self:GetModel() != "models/vj_cofr/cof/slower3_beta.mdl") or self.Slower_Type == 4 or self.Slower_Type == 6 or self.Slower_Type == 7 or self.Slower_Type == 8 or self.Slower_Type == 9 or self.Slower_Type == 10 then return end
+    if hitgroup == HITGROUP_HEAD && dmginfo:GetDamageForce():Length() > 800 then
+        self.HasDeathSounds = false
+        self:RemoveAllDecals()
+        if self.Slower_Skin == 0 then self:SetBodygroup(0,3)
+        elseif self.Slower_Skin == 1 then self:SetBodygroup(0,4)
+        elseif self.Slower_Skin == 2 then self:SetBodygroup(0,5) end
+
+        if self.HasGibOnDeathEffects then
+            local effectData = EffectData()
+            effectData:SetOrigin(self:GetAttachment(self:LookupAttachment("head")).Pos)
+            effectData:SetColor(colorRed)
+            effectData:SetScale(25)
+            util.Effect("VJ_Blood1", effectData)
+            effectData:SetScale(5)
+            effectData:SetFlags(3)
+            effectData:SetColor(0)
+            util.Effect("bloodspray", effectData)
+            util.Effect("bloodspray", effectData)
+        end
+        local att = self:GetAttachment(self:LookupAttachment("head"))
+        ParticleEffect("vj_cofr_blood_red_large", att.Pos, att.Ang)
+        VJ.EmitSound(self, "vj_cofr/cof/baby/b_attack" .. math_random(1,2) .. ".wav", 75, 100)
+    end
+    return true, {AllowAnim = true, AllowCorpse = true, AllowSound = false}
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)

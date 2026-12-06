@@ -23,6 +23,7 @@ ENT.LimitChaseDistance = true
 ENT.LimitChaseDistance_Max = 250
 ENT.LimitChaseDistance_Min = 200
 ENT.DamageResponse = "OnlySearch"
+ENT.GibOnDeathFilter = false
 ENT.HasDeathAnimation = true
 ENT.DeathAnimationDecreaseLengthAmount = -1
 ENT.AnimTbl_Death = ACT_DIE_HEADSHOT
@@ -302,31 +303,35 @@ function ENT:OnDeath(dmginfo, hitgroup, status)
         else
             self.AnimTbl_Death = ACT_DIE_GUTSHOT
         end
-        if self.Suicider_Skin == 3 or self.Suicider_Skin == 4 then return end
-        if !self.Suicider_Suicide && hitgroup == HITGROUP_HEAD && dmginfo:GetDamageForce():Length() > 600 then
-            self.HasDeathSounds = false
-            self:RemoveAllDecals()
-            if self.Suicider_Skin == 0 then self:SetBodygroup(0,1)
-            elseif self.Suicider_Skin == 1 then self:SetBodygroup(0,3)
-            elseif self.Suicider_Skin == 2 then self:SetBodygroup(0,5) end
-
-            local att = self:GetAttachment(self:LookupAttachment("head"))
-            if self.HasGibOnDeathEffects then
-                local effectData = EffectData()
-                effectData:SetOrigin(att.Pos)
-                effectData:SetColor(colorRed)
-                effectData:SetScale(25)
-                util.Effect("VJ_Blood1", effectData)
-                effectData:SetScale(5)
-                effectData:SetFlags(3)
-                effectData:SetColor(0)
-                util.Effect("bloodspray", effectData)
-                util.Effect("bloodspray", effectData)
-            end
-            ParticleEffect("vj_cofr_blood_red_large", att.Pos, att.Ang)
-            VJ.EmitSound(self, "vj_cofr/cof/baby/b_attack" .. math_random(1,2) .. ".wav", 75, 100)
-        end
     end
+end
+---------------------------------------------------------------------------------------------------------------------------------------------
+function ENT:HandleGibOnDeath(dmginfo, hitgroup)
+    if self.Suicider_Skin == 3 or self.Suicider_Skin == 4 then return end
+    if !self.Suicider_Suicide && hitgroup == HITGROUP_HEAD && dmginfo:GetDamageForce():Length() > 600 then
+        self.HasDeathSounds = false
+        self:RemoveAllDecals()
+        if self.Suicider_Skin == 0 then self:SetBodygroup(0,1)
+        elseif self.Suicider_Skin == 1 then self:SetBodygroup(0,3)
+        elseif self.Suicider_Skin == 2 then self:SetBodygroup(0,5) end
+
+        local att = self:GetAttachment(self:LookupAttachment("head"))
+        if self.HasGibOnDeathEffects then
+            local effectData = EffectData()
+            effectData:SetOrigin(att.Pos)
+            effectData:SetColor(colorRed)
+            effectData:SetScale(25)
+            util.Effect("VJ_Blood1", effectData)
+            effectData:SetScale(5)
+            effectData:SetFlags(3)
+            effectData:SetColor(0)
+            util.Effect("bloodspray", effectData)
+            util.Effect("bloodspray", effectData)
+        end
+        ParticleEffect("vj_cofr_blood_red_large", att.Pos, att.Ang)
+        VJ.EmitSound(self, "vj_cofr/cof/baby/b_attack" .. math_random(1,2) .. ".wav", 75, 100)
+    end
+    return true, {AllowAnim = true, AllowCorpse = true, AllowSound = false}
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:DropGlock()
