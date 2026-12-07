@@ -82,7 +82,7 @@ function ENT:OnDestroy(data, phys)
     spr:SetKeyValue("framerate", "15.0")
     spr:SetKeyValue("spawnflags", "0")
     spr:SetKeyValue("scale", tostring(self.Scale * 0.3))
-    spr:SetPos(self:GetPos())
+    spr:SetPos((IsValid(data) && data.HitPos) or self:GetPos())
     spr:Spawn()
     spr:Fire("Kill", nil, 0.3)
 end
