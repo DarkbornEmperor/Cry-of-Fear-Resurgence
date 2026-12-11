@@ -76,6 +76,7 @@ VJ.AddNPC("Simon Henriksson", "npc_vj_cofr_simon", spawnCategory, {SubCategory =
 VJ.AddNPC("Simon Henriksson (Early)", "npc_vj_cofr_simon_early", spawnCategory, {SubCategory = subCategory})
 VJ.AddNPC("Simon Henriksson (Beta)", "npc_vj_cofr_simon_beta", spawnCategory, {SubCategory = subCategory})
 VJ.AddNPC("Simon Henriksson (Hoodless)", "npc_vj_cofr_simon_hoodless", spawnCategory, {SubCategory = subCategory})
+VJ.AddNPC("Simon Henriksson (Wheelchair)", "npc_vj_cofr_simon_wheelchair", spawnCategory, {SubCategory = subCategory})
 VJ.AddNPC("Police Officer", "npc_vj_cofr_police", spawnCategory, {SubCategory = subCategory})
 VJ.AddNPC("Sawrunner (Friendly)", "npc_vj_cofr_sawrunner_fri", spawnCategory, {SubCategory = subCategory})
 

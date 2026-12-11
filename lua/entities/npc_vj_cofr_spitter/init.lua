@@ -32,7 +32,7 @@ ENT.ControllerParams = {
     CameraMode = 1,
     ThirdP_Offset = Vector(30, 25, -60),
     FirstP_Bone = "joint22",
-    FirstP_Offset = Vector(5, 0, 5),
+    FirstP_Offset = Vector(5, 0, 5)
 }
     -- ====== Sound File Paths ====== --
 ENT.SoundTbl_Impact = {

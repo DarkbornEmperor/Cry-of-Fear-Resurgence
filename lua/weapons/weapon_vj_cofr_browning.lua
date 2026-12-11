@@ -40,15 +40,20 @@ function SWEP:Init()
     if GetConVar("VJ_COFR_OldWepSounds"):GetInt() == 1 then
         self.Primary.Sound = "VJ.CoFR_Browning_Old.Single"
     end
-    local owner = self:GetOwner()
-    if IsValid(owner) then
-        local ownerClass = owner:GetClass()
-        if ownerClass == "npc_vj_cofr_simon_beta" then
-            self.WorldModelOffsetParams.Pos = Vector(3.708, 1.142, 2.049)
-        elseif ownerClass == "npc_vj_cofr_police" then
-            self.WorldModelOffsetParams.Pos = Vector(4.226, 1.195, 1.911)
+    timer.Simple(0.1, function()
+        if IsValid(self) && IsValid(self:GetOwner()) then
+            local owner = self:GetOwner()
+            local ownerClass = owner:GetClass()
+            if ownerClass == "npc_vj_cofr_simon_beta" then
+                self.WorldModelOffsetParams.Pos = Vector(3.708, 1.142, 2.049)
+            elseif ownerClass == "npc_vj_cofr_police" then
+                self.WorldModelOffsetParams.Pos = Vector(4.226, 1.195, 1.911)
+            elseif ownerClass == "npc_vj_cofr_simon_wheelchair" then
+                self.WorldModelOffsetParams.Pos = Vector(-0.5, -3, 4.5)
+                self.WorldModelOffsetParams.Ang = Angle(-90, 180, 10)
+            end
         end
-    end
+    end)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function SWEP:PrimaryAttackEffects(owner)

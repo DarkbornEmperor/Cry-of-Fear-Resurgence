@@ -26,7 +26,7 @@ ENT.MeleeAttackDamage = 5
 ENT.Weapon_FindCoverOnReload = false
 ENT.Weapon_OcclusionDelayTime = VJ.SET(0,0.2)
 ENT.Weapon_OcclusionDelay = false
-ENT.HasCallForHelpAnimation = false
+ENT.AnimTbl_CallForHelp = false
 ENT.Weapon_IgnoreSpawnMenu = true
 ENT.Medic_TimeUntilHeal = 0.4
 ENT.Medic_SpawnPropOnHeal = false
@@ -50,7 +50,7 @@ ENT.ControllerParams = {
     CameraMode = 1,
     ThirdP_Offset = Vector(30, 25, -50),
     FirstP_Bone = "Bip01 Head",
-    FirstP_Offset = Vector(5, 0, 5),
+    FirstP_Offset = Vector(5, 0, 5)
 }
     -- ====== Sound File Paths ====== --
 ENT.SoundTbl_FootStep =

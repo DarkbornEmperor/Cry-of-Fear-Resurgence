@@ -18,6 +18,8 @@ ENT.AnimTbl_CallForHelp = false
 ENT.Weapon_CanMoveFire = false
 ENT.Weapon_Strafe = false
 ENT.AnimTbl_WeaponAttackGesture = false
+ENT.AnimTbl_WeaponReload = ACT_CROUCHIDLE
+ENT.AnimTbl_WeaponReloadCovered = ACT_CROUCHIDLE
 ENT.Weapon_IgnoreSpawnMenu = true
 ENT.CanFlinch = true
 ENT.AnimTbl_Flinch = ACT_SMALL_FLINCH
@@ -134,6 +136,14 @@ function ENT:Controller_Initialize(ply, controlEnt)
         self.VJC_NPC_CanTurn = self:GetCameraMode() == 2
         self.VJC_BullseyeTracking = (self:GetNPC():IsMoving() && self:GetCameraMode() == 1) or self:GetCameraMode() == 2
     end
+end
+---------------------------------------------------------------------------------------------------------------------------------------------
+function ENT:TranslateActivity(act)
+    local npcState = self:GetNPCState()
+    if act == ACT_IDLE or (npcState == NPC_STATE_ALERT or npcState == NPC_STATE_COMBAT) then
+        return self:TranslateActivity(act == ACT_IDLE and ACT_IDLE_ANGRY)
+    end
+    return self.BaseClass.TranslateActivity(self, act)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnWeaponAttack()
