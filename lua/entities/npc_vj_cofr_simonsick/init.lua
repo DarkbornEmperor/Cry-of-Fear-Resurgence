@@ -171,8 +171,7 @@ function ENT:OnThinkAttack(isAttacking, enemy)
     local curTime = CurTime()
     local eneData = self.EnemyData
     local controlled = self.VJ_Controlled
-    local ply = self.VJ_Controller:GetPlayer()
-    if !self.SickSimon_PsionicAttacking && curTime > self.SickSimon_NextPsionicAttackT && ((!controlled && eneData.Visible && eneData.Distance <= 1000) or (controlled && ply:KeyDown(IN_ATTACK2) && ply:KeyDown(IN_DUCK))) && !self:IsBusy() then
+    if !self.SickSimon_PsionicAttacking && curTime > self.SickSimon_NextPsionicAttackT && ((!controlled && eneData.Visible && eneData.Distance <= 1000) or (controlled && self.VJ_Controller:GetPlayer():KeyDown(IN_ATTACK2) && self.VJ_Controller:GetPlayer():KeyDown(IN_DUCK))) && !self:IsBusy() then
         local prop = ents.Create("prop_physics")
         prop:SetModel(VJ.PICK(propList))
         prop:SetPos(self:GetPos() + self:GetForward() * 50 + self:GetRight() * -150 + self:GetUp() * 10)
@@ -198,7 +197,7 @@ function ENT:OnThinkAttack(isAttacking, enemy)
 
         local pTbl = {}
         for _, v in ipairs(ents.FindInSphere(self:GetPos(), 600)) do
-            if ent.VJ_ID_Prop && self:Visible(v) && enemy:Visible(v) then
+            if v.VJ_ID_Prop && self:Visible(v) && enemy:Visible(v) then
                 local phys = v:GetPhysicsObject()
                 if IsValid(phys) && phys:GetMass() <= 2000 && v.BeingControlledBySickSimon != true then
                     pTbl[#pTbl + 1] = v

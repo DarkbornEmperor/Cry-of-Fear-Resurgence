@@ -21,7 +21,6 @@ ENT.BloodParticle = "vj_cofr_blood_red"
 ENT.BloodDecal = "VJ_COFR_Blood_Red"
 ENT.HasMeleeAttack = false
 ENT.AnimTbl_CallForHelp = false
-ENT.Weapon_CanMoveFire = false
 ENT.Weapon_Strafe = false
 ENT.Weapon_FindCoverOnReload = false
 ENT.Weapon_OcclusionDelayTime = VJ.SET(0,0.2)
