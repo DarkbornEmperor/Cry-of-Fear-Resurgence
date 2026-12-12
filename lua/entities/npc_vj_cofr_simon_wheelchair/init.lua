@@ -6,6 +6,12 @@ include("shared.lua")
     without the prior written consent of the author, unless otherwise indicated for stand-alone materials.
 -----------------------------------------------*/
 ENT.Model = "models/vj_cofr/cof/simon_wheelchair.mdl"
+ENT.StartHealth = 100
+ENT.HealthRegenParams = {
+    Enabled = false,
+    Amount = 2,
+    Delay = VJ.SET(0.5,0.5),
+}
 ENT.HullType = HULL_HUMAN
 ENT.VJ_NPC_Class = {"CLASS_PLAYER_ALLY"}
 ENT.AlliedWithPlayerAllies = true
@@ -19,7 +25,6 @@ ENT.Weapon_CanMoveFire = false
 ENT.Weapon_Strafe = false
 ENT.Weapon_FindCoverOnReload = false
 ENT.Weapon_OcclusionDelayTime = VJ.SET(0,0.2)
-ENT.Weapon_OcclusionDelay = false
 ENT.AnimTbl_WeaponAttackGesture = false
 ENT.DisableWeaponReloadAnimation = true
 ENT.Weapon_IgnoreSpawnMenu = true
@@ -128,6 +133,12 @@ function ENT:Simon_Init()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:Init()
+    if GetConVar("VJ_COFR_Human_ReloadCover"):GetInt() == 1 then
+        self.Weapon_FindCoverOnReload = true
+    end
+    if GetConVar("VJ_COFR_Human_Regen"):GetInt() == 1 then
+        self.HealthRegenParams.Enabled = true
+    end
     self:Give("weapon_vj_cofr_browning")
     self:Simon_Init()
     self:SetCollisionBounds(Vector(13, 13, 75), Vector(-13, -13, 0))

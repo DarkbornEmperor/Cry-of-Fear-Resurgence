@@ -25,7 +25,6 @@ ENT.TimeUntilMeleeAttackDamage = false
 ENT.MeleeAttackDamage = 5
 ENT.Weapon_FindCoverOnReload = false
 ENT.Weapon_OcclusionDelayTime = VJ.SET(0,0.2)
-ENT.Weapon_OcclusionDelay = false
 ENT.AnimTbl_CallForHelp = false
 ENT.Weapon_IgnoreSpawnMenu = true
 ENT.Medic_TimeUntilHeal = 0.4
