@@ -128,7 +128,7 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnMeleeAttackExecute(status, ent, isProp)
     if status == "PreDamage" then
-        if ent.VJ_ID_Prop or VJ.IsProp(ent) then
+        if self.MeleeAttack_IsPropAttack && (ent.VJ_ID_Prop or VJ.IsProp(ent)) then
             self.SoundTbl_MeleeAttackExtra = self.SoundTbl_MeleeAttackWall
         else
             self.SoundTbl_MeleeAttackExtra = self.SoundTbl_MeleeAttackDef
