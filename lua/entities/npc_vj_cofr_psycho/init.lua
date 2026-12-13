@@ -128,7 +128,7 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnMeleeAttackExecute(status, ent, isProp)
     if status == "PreDamage" then
-        if self.MeleeAttack_IsPropAttack && (ent.VJ_ID_Prop or VJ.IsProp(ent)) then
+        if self.MeleeAttack_IsPropAttack or (self.VJ_Controlled && self.VJ_Controller:GetPlayer():KeyDown(IN_ATTACK2)) && (ent.VJ_ID_Prop or VJ.IsProp(ent)) then
             self.SoundTbl_MeleeAttackExtra = self.SoundTbl_MeleeAttackWall
         else
             self.SoundTbl_MeleeAttackExtra = self.SoundTbl_MeleeAttackDef
