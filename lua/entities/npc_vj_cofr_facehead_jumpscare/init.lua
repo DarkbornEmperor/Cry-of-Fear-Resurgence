@@ -16,7 +16,7 @@ ENT.SightAngle = 360
 ENT.HasMeleeAttack = false
 ENT.MeleeAttackDamage = 10
 ENT.MainSoundPitch = 100
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 1,
     ThirdP_Offset = Vector(30, 25, -60),

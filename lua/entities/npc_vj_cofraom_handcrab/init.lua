@@ -37,14 +37,14 @@ ENT.AnimTbl_Death = ACT_DIESIMPLE
 ENT.DeathCorpseEntityClass = "prop_vj_animatable"
 ENT.DisableFootStepSoundTimer = true
 ENT.MainSoundPitch = 100
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 1,
     ThirdP_Offset = Vector(45, 20, -15),
     FirstP_Bone = "Bip01 Pelvis",
     FirstP_Offset = Vector(0, 0, 5),
 }
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_LeapAttackDamage  =
     "vj_cofr/aom/handcrab/hc_headbite.wav"
 

@@ -11,7 +11,7 @@ ENT.HasMeleeAttack = true
 ENT.AnimTbl_MeleeAttack = {"vjseq_sledgeflare_attack1", "vjseq_sledgeflare_attack2", "vjseq_sledgeflare_attack3"}
 ENT.MeleeAttackDamageType = DMG_SLASH
 ENT.HasRangeAttack = false
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_MeleeAttackExtra = {
     "vj_cofr/cof/faster/faster_hit1.wav",
     "vj_cofr/cof/faster/faster_hit2.wav",

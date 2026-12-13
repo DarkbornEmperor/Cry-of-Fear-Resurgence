@@ -27,14 +27,14 @@ ENT.DeathAnimationTime = 8
 ENT.HasExtraMeleeAttackSounds = true
 ENT.MainSoundPitch = 100
 ENT.BreathSoundLevel = 75
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 1,
     ThirdP_Offset = Vector(30, 25, -150),
     FirstP_Bone = "joint2",
     FirstP_Offset = Vector(0, 0, 5),
 }
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_MeleeAttackExtra =
     "vj_cofr/cof/watro/watro_hit.wav"
 

@@ -32,14 +32,14 @@ ENT.DeathCorpseEntityClass = "prop_vj_animatable"
 ENT.HasExtraMeleeAttackSounds = true
 ENT.HasSoundTrack = true
 ENT.MainSoundPitch = 100
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 1,
     ThirdP_Offset = Vector(-100, 25, -300),
     FirstP_Bone = "bone006",
     FirstP_Offset = Vector(0, 0, 60),
 }
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_SoundTrack =
     "vj_cofr/cofcc/blob/final2.mp3"
 

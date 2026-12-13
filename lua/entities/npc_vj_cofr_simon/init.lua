@@ -8,7 +8,7 @@ include("shared.lua")
 -----------------------------------------------*/
 ENT.Model = "models/vj_cofr/cof/simon.mdl"
 ENT.Medic_SpawnPropOnHeal = "models/vj_cofr/cof/weapons/w_syringe.mdl"
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_MedicOnHeal =
     "vj_cofr/cof/weapons/syringe/syringe_inject.wav"
 

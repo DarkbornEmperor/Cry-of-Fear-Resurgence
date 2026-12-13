@@ -8,7 +8,7 @@ include("shared.lua")
 -----------------------------------------------*/
 ENT.Model = "models/vj_cofr/cof/croucher.mdl"
 ENT.HullType = HULL_TINY
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 1,
     ThirdP_Offset = Vector(45, 20, -15),

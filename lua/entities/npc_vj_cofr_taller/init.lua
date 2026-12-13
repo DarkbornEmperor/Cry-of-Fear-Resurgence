@@ -34,14 +34,14 @@ ENT.DeathCorpseEntityClass = "prop_vj_animatable"
 ENT.HasExtraMeleeAttackSounds = true
 ENT.DisableFootStepSoundTimer = true
 ENT.MainSoundPitch = 100
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 1,
     ThirdP_Offset = Vector(10, 25, -120),
     FirstP_Bone = "Bip01 Head",
     FirstP_Offset = Vector(0, 0, 5),
 }
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_FootStep =
     "vj_cofr/cof/taller/taller_step.wav"
 
@@ -162,6 +162,23 @@ end
 function ENT:OnMeleeAttackExecute(status, ent, isProp)
     if status == "PreDamage" then
         local curSeq = self:GetSequence()
+            if curSeq == self:LookupSequence("attack") then
+                if ent.VJ_ID_Prop or VJ.IsProp(ent) then
+                    self.SoundTbl_MeleeAttackExtra =
+                        "vj_cofr/cof/taller/taller_wall_punch.wav"
+                else
+                    self.SoundTbl_MeleeAttackExtra =
+                        "vj_cofr/cof/taller/taller_player_punch.wav"
+                end
+            elseif curSeq == self:LookupSequence("stamp") then
+                if ent.VJ_ID_Prop or VJ.IsProp(ent) then
+                    self.SoundTbl_MeleeAttackExtra =
+                        "vj_cofr/cof/taller/taller_wall_punch.wav"
+                else
+                    self.SoundTbl_MeleeAttackExtra =
+                        "vj_cofr/cof/taller/taller_stamp.wav"
+                end
+            end
         local entHP = ent:Health()
         if curSeq == self:LookupSequence("stamp") then
             if ent.IsVJBaseSNPC_Human then -- Make human NPCs die instantly

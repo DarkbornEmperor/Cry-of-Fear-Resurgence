@@ -24,14 +24,14 @@ ENT.MeleeAttackDamageAngleRadius = 180
 ENT.HasSoundTrack = true
 ENT.MainSoundPitch = 100
 ENT.BreathSoundLevel = 75
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 1,
     ThirdP_Offset = Vector(30, 10, -60),
     FirstP_Bone = "joint2",
     FirstP_Offset = Vector(10, 0, 5),
 }
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_SoundTrack =
     "vj_cofr/cof/facehead/sirensfromhell2.mp3"
 

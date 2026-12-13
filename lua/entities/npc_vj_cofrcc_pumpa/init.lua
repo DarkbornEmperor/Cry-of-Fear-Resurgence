@@ -10,7 +10,7 @@ ENT.Model = "models/vj_cofr/cofcc/psycho_pumpa_hc.mdl"
 ENT.StartHealth = 300
 ENT.VJ_ID_Boss = true
 ENT.HasSoundTrack = true
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_SoundTrack =
     "vj_cofr/cof/sawrunner/sawmusic2.mp3"
 ---------------------------------------------------------------------------------------------------------------------------------------------

@@ -31,21 +31,26 @@ ENT.DeathCorpseEntityClass = "prop_vj_animatable"
 ENT.HasExtraMeleeAttackSounds = true
 ENT.DisableFootStepSoundTimer = true
 ENT.MainSoundPitch = 100
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 1,
     ThirdP_Offset = Vector(30, 25, -50),
     FirstP_Bone = "Bip01 Head",
     FirstP_Offset = Vector(0, 0, 5),
 }
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_FootStep =
     "vj_cofr/fx/npc_step1.wav"
 
-ENT.SoundTbl_MeleeAttackExtra = {
+ENT.SoundTbl_MeleeAttackDef = {
     "vj_cofr/cof/slower/hammer_strike1.wav",
     "vj_cofr/cof/slower/hammer_strike2.wav",
     "vj_cofr/cof/slower/hammer_strike3.wav"
+}
+ENT.SoundTbl_MeleeAttackWall = {
+    "vj_cofr/cof/slower/hammer_strike_wall1.wav",
+    "vj_cofr/cof/slower/hammer_strike_wall2.wav",
+    "vj_cofr/cof/slower/hammer_strike_wall3.wav"
 }
 ENT.SoundTbl_MeleeAttackMiss = {
     "vj_cofr/cof/slower/hammer_miss1.wav",
@@ -198,6 +203,16 @@ function ENT:OnAlert(ent)
     if self.Slower_Type == 3 then return end
     if math_random(1,3) == 1 then
         self:PlaySoundSystem("Alert", "vj_cofr/cof/slower/scream1.wav")
+    end
+end
+---------------------------------------------------------------------------------------------------------------------------------------------
+function ENT:OnMeleeAttackExecute(status, ent, isProp)
+    if status == "PreDamage" then
+        if ent.VJ_ID_Prop or VJ.IsProp(ent) then
+            self.SoundTbl_MeleeAttackExtra = self.SoundTbl_MeleeAttackWall
+        else
+            self.SoundTbl_MeleeAttackExtra = self.SoundTbl_MeleeAttackDef
+        end
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------

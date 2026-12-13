@@ -7,7 +7,7 @@ include("shared.lua")
     without the prior written consent of the author, unless otherwise indicated for stand-alone materials.
 -----------------------------------------------*/
 ENT.Model = "models/vj_cofr/cofcc/slower1_tsos.mdl"
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_MeleeAttackExtra = {
     "vj_cofr/cof/faceless/fist_strike1.wav",
     "vj_cofr/cof/faceless/fist_strike2.wav",

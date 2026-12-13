@@ -10,7 +10,7 @@ ENT.Model = "models/vj_cofr/cofcc/faceless_reci.mdl"
 ENT.StartHealth = 300
 ENT.MeleeAttackDamageType = DMG_SLASH
 ENT.HasSoundTrack = true
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_MeleeAttackExtra = {
     "vj_cofr/cof/faster/faster_hit1.wav",
     "vj_cofr/cof/faster/faster_hit2.wav",

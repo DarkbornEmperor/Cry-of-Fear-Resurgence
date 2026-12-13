@@ -10,7 +10,7 @@ ENT.Model = "models/vj_cofr/cofcc/slowerno_th.mdl"
 ENT.StartHealth = 300
 ENT.VJ_ID_Boss = true
 ENT.HasSoundTrack = true
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_SoundTrack =
     "vj_cofr/cofcc/abomination/watro.mp3"
 

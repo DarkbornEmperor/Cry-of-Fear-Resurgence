@@ -21,14 +21,14 @@ ENT.NextMeleeAttackTime = 0.5
 ENT.MeleeAttackAngleRadius = 180
 ENT.MeleeAttackDamageAngleRadius = 180
 ENT.MainSoundPitch = 100
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 1,
     ThirdP_Offset = Vector(30, 25, -150),
     FirstP_Bone = "huvud2",
     FirstP_Offset = Vector(0, 0, 5),
 }
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_Impact = {
     "vj_cofr/fx/flesh1.wav",
     "vj_cofr/fx/flesh2.wav",

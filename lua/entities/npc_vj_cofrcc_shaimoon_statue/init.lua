@@ -14,7 +14,7 @@ ENT.MeleeAttackDamageType = DMG_SLASH
 ENT.HasRangeAttack = false
 ENT.CanTurnWhileMoving = true
 ENT.HasSoundTrack = false
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_FootStep =
     "vj_cofr/fx/npc_step1.wav"
 

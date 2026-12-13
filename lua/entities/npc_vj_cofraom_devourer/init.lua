@@ -38,13 +38,13 @@ ENT.AnimTbl_Death = ACT_DIESIMPLE
 ENT.DeathCorpseEntityClass = "prop_vj_animatable"
 ENT.HasExtraMeleeAttackSounds = true
 ENT.MainSoundPitch = 100
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     FirstP_Bone = "bone01",
     FirstP_Offset = Vector(0, 0, -44),
     FirstP_ShrinkBone = false,
 }
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_MeleeAttackExtra = {
     "vj_cofr/aom/devourer/bcl_bite3.wav",
     "vj_cofr/aom/devourer/bcl_chew1.wav",

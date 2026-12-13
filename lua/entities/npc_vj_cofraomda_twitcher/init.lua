@@ -8,7 +8,7 @@ include("shared.lua")
 -----------------------------------------------*/
 ENT.CanFlinch = false
 ENT.AnimTbl_Death = ACT_DIESIMPLE
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 1,
     ThirdP_Offset = Vector(30, 25, -60),

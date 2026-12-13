@@ -12,7 +12,7 @@ ENT.AlertSoundPitch = 120
 ENT.BeforeMeleeAttackSoundPitch = 120
 ENT.PainSoundPitch = 120
 ENT.DeathSoundPitch = 120
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_MeleeAttackExtra = {
     "vj_cofr/cof/faceless/fist_strike1.wav",
     "vj_cofr/cof/faceless/fist_strike2.wav",

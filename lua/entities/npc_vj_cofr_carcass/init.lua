@@ -38,14 +38,14 @@ ENT.DeathCorpseEntityClass = "prop_vj_animatable"
 ENT.HasSoundTrack = true
 ENT.MainSoundPitch = 100
 ENT.BreathSoundLevel = 75
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 1,
     ThirdP_Offset = Vector(20, 25, -60),
     FirstP_Bone = "joint11",
     FirstP_Offset = Vector(0, 0, 5),
 }
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_SoundTrack =
     "vj_cofr/cof/carcass/sophie3.mp3"
 

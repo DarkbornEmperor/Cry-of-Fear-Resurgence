@@ -32,14 +32,14 @@ ENT.AnimTbl_Death = {ACT_DIE_HEADSHOT, ACT_DIE_GUTSHOT}
 ENT.HasSoundTrack = true
 ENT.DisableFootStepSoundTimer = true
 ENT.MainSoundPitch = 100
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 1,
     ThirdP_Offset = Vector(30, 25, -60),
     FirstP_Bone = "Bip01 Head",
     FirstP_Offset = Vector(5, 0, 5)
 }
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_FootStep = {
     "vj_cofr/cof/sicksimon/wheelchair_move1.wav",
     "vj_cofr/cof/sicksimon/wheelchair_move2.wav",

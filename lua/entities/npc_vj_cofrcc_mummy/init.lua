@@ -8,7 +8,7 @@ include("shared.lua")
 -----------------------------------------------*/
 ENT.Model = "models/vj_cofr/cofcc/sawrunner_tsos.mdl"
 ENT.MeleeAttackDamageType = DMG_CLUB
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_MeleeAttackExtra = {
     "vj_cofr/cof/faceless/fist_strike1.wav",
     "vj_cofr/cof/faceless/fist_strike2.wav",

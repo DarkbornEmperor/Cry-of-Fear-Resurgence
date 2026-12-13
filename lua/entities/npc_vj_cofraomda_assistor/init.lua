@@ -7,7 +7,7 @@ include("shared.lua")
     without the prior written consent of the author, unless otherwise indicated for stand-alone materials.
 -----------------------------------------------*/
 ENT.Model = {"models/vj_cofr/aom/da/assistor_cross.mdl", "models/vj_cofr/aom/da/assistor_question.mdl", "models/vj_cofr/aom/da/assistor_scream.mdl", "models/vj_cofr/aom/da/assistor_two.mdl"}
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_FollowPlayer =
     "vj_cofr/aom/player_da/helpyou.wav"
 

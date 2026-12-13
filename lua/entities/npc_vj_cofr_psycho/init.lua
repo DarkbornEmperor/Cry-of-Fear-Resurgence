@@ -26,19 +26,22 @@ ENT.DeathCorpseEntityClass = "prop_vj_animatable"
 ENT.HasExtraMeleeAttackSounds = true
 ENT.DisableFootStepSoundTimer = true
 ENT.MainSoundPitch = 100
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 1,
     ThirdP_Offset = Vector(30, 25, -50),
     FirstP_Bone = "Bip01 Head",
     FirstP_Offset = Vector(0, 0, 5),
 }
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_FootStep =
     "vj_cofr/fx/npc_step1.wav"
 
-ENT.SoundTbl_MeleeAttackExtra =
+ENT.SoundTbl_MeleeAttackDef =
     "vj_cofr/aom/weapons/axe/Axe_hitbody.wav"
+
+ENT.SoundTbl_MeleeAttackWall =
+    "vj_cofr/aom/weapons/axe/Axe_hit.wav"
 
 ENT.SoundTbl_MeleeAttackMiss =
     "vj_cofr/aom/weapons/axe/Axe_swing.wav"
@@ -120,6 +123,16 @@ function ENT:Controller_Initialize(ply, controlEnt)
         self:GetNPC():SetArrivalSpeed(9999)
         self.VJC_NPC_CanTurn = self:GetCameraMode() == 2
         self.VJC_BullseyeTracking = (self:GetNPC():IsMoving() && self:GetCameraMode() == 1) or self:GetCameraMode() == 2
+    end
+end
+---------------------------------------------------------------------------------------------------------------------------------------------
+function ENT:OnMeleeAttackExecute(status, ent, isProp)
+    if status == "PreDamage" then
+        if ent.VJ_ID_Prop or VJ.IsProp(ent) then
+            self.SoundTbl_MeleeAttackExtra = self.SoundTbl_MeleeAttackWall
+        else
+            self.SoundTbl_MeleeAttackExtra = self.SoundTbl_MeleeAttackDef
+        end
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------

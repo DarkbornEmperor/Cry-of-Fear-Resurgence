@@ -9,7 +9,7 @@ include("shared.lua")
 ENT.Model = "models/vj_cofr/cof/faceless_crawler_beta.mdl"
 ENT.HullType = HULL_TINY
 ENT.CanFlinch = false
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 1,
     ThirdP_Offset = Vector(30, 25, 5),

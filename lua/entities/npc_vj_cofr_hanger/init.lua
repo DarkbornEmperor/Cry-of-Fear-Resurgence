@@ -21,14 +21,14 @@ ENT.MeleeAttackAngleRadius = 180
 ENT.MeleeAttackDamageAngleRadius = 180
 ENT.DeathCorpseEntityClass = "prop_vj_animatable"
 ENT.MainSoundPitch = 100
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 1,
     ThirdP_Offset = Vector(30, 25, -40),
     FirstP_Bone = "Bip01 Head",
     FirstP_Offset = Vector(0, 0, 5),
 }
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_Impact = {
     "vj_cofr/fx/flesh1.wav",
     "vj_cofr/fx/flesh2.wav",

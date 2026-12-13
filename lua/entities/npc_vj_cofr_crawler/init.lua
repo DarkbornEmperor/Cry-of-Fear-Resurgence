@@ -10,14 +10,14 @@ ENT.Model = "models/vj_cofr/cof/crawler.mdl"
 ENT.HullType = HULL_TINY
 ENT.FlinchHitGroupMap = false
 ENT.AnimTbl_Death = ACT_DIESIMPLE
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 1,
     ThirdP_Offset = Vector(45, 20, -25),
     FirstP_Bone = "Bip01 Head",
     FirstP_Offset = Vector(0, 0, 5),
 }
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_FootStep = {
     "vj_cofr/cof/slower/k_crawl1.wav",
     "vj_cofr/cof/slower/k_crawl2.wav",
