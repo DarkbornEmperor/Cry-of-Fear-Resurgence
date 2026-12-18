@@ -159,13 +159,13 @@ function ENT:Controller_Initialize(ply, controlEnt)
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
-function ENT:TranslateActivity(act)
+/*function ENT:TranslateActivity(act)
     local npcState = self:GetNPCState()
     if act == ACT_IDLE && (npcState == NPC_STATE_ALERT or npcState == NPC_STATE_COMBAT) then
         return self:TranslateActivity(act == ACT_IDLE and ACT_IDLE_ANGRY)
     end
     return self.BaseClass.TranslateActivity(self, act)
-end
+end*/
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnThinkActive()
     local curTime = CurTime()
