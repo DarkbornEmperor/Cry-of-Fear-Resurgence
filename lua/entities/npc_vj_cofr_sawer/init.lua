@@ -148,8 +148,8 @@ function ENT:OnThink()
     local curTime = CurTime()
     if self.Sawer_EyeOpen && curTime > self.Sawer_NextEyeMoveT then
         local speed = FrameTime() * 10
-        local eyeDir = math_random(1,2)
         local getPoseParem = self:GetPoseParameter("eye_move")
+        local eyeDir = math_random(1,2)
         if eyeDir == 1 then
             self:SetPoseParameter("eye_move", Lerp(speed, getPoseParem, -90))
         elseif eyeDir == 2 then
@@ -232,7 +232,6 @@ function ENT:OnDeath(dmginfo, hitgroup, status)
             self:SetSkin(0)
             self.Sawer_Eye:Remove()
             self:SetPoseParameter("eye_move", Lerp(speed, self:GetPoseParameter("eye_move"), 0))
-            self:DoChangeMovementType(VJ_MOVETYPE_GROUND)
         end
         VJ_COFR_DeathCode(self)
         VJ_COFR_StaticCorpseCheck(self)
