@@ -109,9 +109,11 @@ end
 function ENT:Controller_Initialize(ply, controlEnt)
     controlEnt.VJC_Player_DrawHUD = false
     function controlEnt:OnThink()
-        self:GetNPC():SetArrivalSpeed(9999)
-        self.VJC_NPC_CanTurn = self:GetCameraMode() == 2
-        self.VJC_BullseyeTracking = (self:GetNPC():GetVelocity():Length() > 0 && self:GetCameraMode() == 1) or self:GetCameraMode() == 2
+        local myNPC = self:GetNPC()
+        local myCamMode = self:GetCameraMode()
+        myNPC:SetArrivalSpeed(9999)
+        self.VJC_NPC_CanTurn = myCamMode == 2
+        self.VJC_BullseyeTracking = (myNPC:GetVelocity():Length() > 0 && myCamMode == 1) or myCamMode == 2
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -140,7 +142,7 @@ function ENT:OnMeleeAttackExecute(status, ent, isProp)
     if status == "PreDamage" then
         -- Increase its health when it deals damage (Up to 2x its max health)
         -- If the enemy is less health than its melee attack, then use the enemy's health as the addition
-        self:SetHealth(math_clamp(self:Health() + ((self.MeleeAttackDamage > ent:Health() and ent:Health()) or self.MeleeAttackDamage), self:Health(), self:GetMaxHealth() * 2))
+        self:SetHealth(math_clamp(self:Health() + ((self.MeleeAttackDamage > ent:Health() && ent:Health()) or self.MeleeAttackDamage), self:Health(), self:GetMaxHealth() * 2))
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------

@@ -132,16 +132,18 @@ end
 function ENT:Controller_Initialize(ply, controlEnt)
     controlEnt.VJC_Player_DrawHUD = false
     function controlEnt:OnThink()
-        self:GetNPC():SetArrivalSpeed(9999)
-        self.VJC_NPC_CanTurn = self:GetCameraMode() == 2
-        self.VJC_BullseyeTracking = (self:GetNPC():IsMoving() && self:GetCameraMode() == 1) or self:GetCameraMode() == 2
+        local myNPC = self:GetNPC()
+        local myCamMode = self:GetCameraMode()
+        myNPC:SetArrivalSpeed(9999)
+        self.VJC_NPC_CanTurn = myCamMode == 2
+        self.VJC_BullseyeTracking = (myNPC:IsMoving() && myCamMode == 1) or myCamMode == 2
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 /*function ENT:TranslateActivity(act)
     local npcState = self:GetNPCState()
     if act == ACT_IDLE or (npcState == NPC_STATE_ALERT or npcState == NPC_STATE_COMBAT) then
-        return self:TranslateActivity(act == ACT_IDLE and ACT_IDLE_ANGRY)
+        return self:TranslateActivity(act == ACT_IDLE && ACT_IDLE_ANGRY)
     end
     return self.BaseClass.TranslateActivity(self, act)
 end*/

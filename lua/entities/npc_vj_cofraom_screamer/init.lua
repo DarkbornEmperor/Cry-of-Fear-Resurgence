@@ -199,9 +199,11 @@ end
 function ENT:Controller_Initialize(ply, controlEnt)
     controlEnt.VJC_Player_DrawHUD = false
     function controlEnt:OnThink()
-        self:GetNPC():SetArrivalSpeed(9999)
-        self.VJC_NPC_CanTurn = self:GetCameraMode() == 2
-        self.VJC_BullseyeTracking = (self:GetNPC():GetVelocity():Length() > 0 && self:GetCameraMode() == 1) or self:GetCameraMode() == 2
+        local myNPC = self:GetNPC()
+        local myCamMode = self:GetCameraMode()
+        myNPC:SetArrivalSpeed(9999)
+        self.VJC_NPC_CanTurn = myCamMode == 2
+        self.VJC_BullseyeTracking = (myNPC:GetVelocity():Length() > 0 && myCamMode == 1) or myCamMode == 2
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -264,7 +266,7 @@ function ENT:OnRangeAttackExecute(status, enemy, projectile)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:RangeAttackProjPos(projectile)
-    return self:GetPos() + self:GetUp() * (self.Screamer_HomingAttack and 80 or 20)
+    return self:GetPos() + self:GetUp() * (self.Screamer_HomingAttack && 80 or 20)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:RangeAttackProjVel(projectile)

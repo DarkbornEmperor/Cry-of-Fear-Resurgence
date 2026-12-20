@@ -586,9 +586,11 @@ function ENT:Controller_Initialize(ply, controlEnt)
     npc.JumpParams.Enabled = false
     controlEnt.VJC_Player_DrawHUD = false
     function controlEnt:OnThink()
-        self:GetNPC():SetArrivalSpeed(9999)
-        self.VJC_NPC_CanTurn = self:GetCameraMode() == 2
-        self.VJC_BullseyeTracking = (self:GetNPC():IsMoving() && self:GetCameraMode() == 1) or self:GetCameraMode() == 2
+        local myNPC = self:GetNPC()
+        local myCamMode = self:GetCameraMode()
+        myNPC:SetArrivalSpeed(9999)
+        self.VJC_NPC_CanTurn = myCamMode == 2
+        self.VJC_BullseyeTracking = (myNPC:IsMoving() && myCamMode == 1) or myCamMode == 2
     end
     function controlEnt:OnStopControlling()
         if IsValid(npc) then
@@ -600,18 +602,18 @@ end
 function ENT:TranslateActivity(act)
     if self.Human_Crouching then
         if act == ACT_WALK_AIM then
-            return self:TranslateActivity(act == ACT_WALK_AIM and ACT_WALK_CROUCH_AIM)
+            return self:TranslateActivity(act == ACT_WALK_AIM && ACT_WALK_CROUCH_AIM)
         elseif act == ACT_RUN_AIM then
-            return self:TranslateActivity(act == ACT_RUN_AIM and ACT_RUN_CROUCH_AIM)
+            return self:TranslateActivity(act == ACT_RUN_AIM && ACT_RUN_CROUCH_AIM)
         end
         local npcState = self:GetNPCState()
     elseif act == ACT_IDLE then
         if !self.AnimationTranslations[ACT_IDLE] then
-            return self:TranslateActivity(act == ACT_IDLE and ACT_HL2MP_IDLE)
+            return self:TranslateActivity(act == ACT_IDLE && ACT_HL2MP_IDLE)
         elseif !self:OnGround() && !self:IsMoving() then
-            return self:TranslateActivity(act == ACT_IDLE and ACT_GLIDE)
+            return self:TranslateActivity(act == ACT_IDLE && ACT_GLIDE)
         elseif (npcState == NPC_STATE_ALERT or npcState == NPC_STATE_COMBAT) then
-            return self:TranslateActivity(act == ACT_IDLE and ACT_IDLE_ANGRY)
+            return self:TranslateActivity(act == ACT_IDLE && ACT_IDLE_ANGRY)
         end
     end
     return self.BaseClass.TranslateActivity(self, act)
