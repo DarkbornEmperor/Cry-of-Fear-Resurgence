@@ -392,18 +392,15 @@ function ENT:Think()
         self.COFR_MaxHordeSpawn = GetConVar("VJ_COFR_MapSpawner_HordeCount"):GetInt()
         //self.AI_RefreshTime = GetConVar("VJ_COFR_MapSpawner_RefreshRate"):GetInt()
 
+        -- Ambient system
         if GetConVar("VJ_COFR_MapSpawner_Ambience"):GetInt() == 1 then
             if self.NextAmbientSoundT < curTime && math_random(1,30) == 1 then
                 local pickAmbient = VJ.PICK(ambient)
-                -- Ensure the map has a valid navmesh loaded
                 if navmesh && navmesh.IsLoaded() then
                     local navAreas = navmesh.GetAllNavAreas()
                     if #navAreas > 0 then
-                        -- Pick a random walkable area on the map
                         local randomArea = navAreas[math_random(#navAreas)]
                         local randomPos = randomArea:GetRandomPoint()
-
-                        -- Play the sound at that specific position
                         local sdTarg = ents.Create("info_target")
                         sdTarg:SetPos(randomPos)
                         sdTarg:Spawn()
@@ -416,7 +413,6 @@ function ENT:Think()
                         end
                     end
                 else
-                    -- Fallback: If no navmesh exists, pick a random player and play it near them
                     local players = player.GetAll()
                     if #players > 0 then
                         local randomPlayer = players[math_random(#players)]
@@ -433,7 +429,6 @@ function ENT:Think()
                         end
                     end
                 end
-                -- Queue the next sound
                 self.NextAmbientSoundT = curTime + SoundDuration(pickAmbient) + math_rand(1,60)
             end
         end
