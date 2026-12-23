@@ -462,7 +462,7 @@ function ENT:Think()
                             filter = v,
                             mask = MASK_NPCSOLID
                         })
-                        if (tr.HitWorld && (!v:IsMoving() or v:GetVelocity():Length() <= 0)) or (v:WaterLevel() == 3 && v.MovementType != VJ_MOVETYPE_AQUATIC && v.MovementType != VJ_MOVETYPE_AERIAL) or (IsValid(ene) && v:IsUnreachable(ene) && !v:Visible(ene)) then
+                        if (tr.HitWorld && (!v:IsMoving() or v:GetVelocity():Length() <= 0)) or (v:WaterLevel() == 3 && v.MovementType != VJ_MOVETYPE_AQUATIC && v.MovementType != VJ_MOVETYPE_AERIAL) or (IsValid(ene) && (v:IsUnreachable(ene) or !self:CanBuildRoute(ene:GetPos(), nil, -1, ene, false)) && !v:Visible(ene)) then
                             //PrintMessage(HUD_PRINTCENTER, "Removing " .. VJ.GetName(v) .. ".")
                             SafeRemoveEntity(v)
                         end
@@ -496,7 +496,7 @@ function ENT:Think()
                             filter = v,
                             mask = MASK_NPCSOLID
                         })
-                        if (tr.HitWorld && (!v:IsMoving() or v:GetVelocity():Length() <= 0)) or (v:WaterLevel() == 3 && v.MovementType != VJ_MOVETYPE_AQUATIC && v.MovementType != VJ_MOVETYPE_AERIAL) or (IsValid(ene) && v:IsUnreachable(ene) && !v:Visible(ene)) then
+                        if (tr.HitWorld && (!v:IsMoving() or v:GetVelocity():Length() <= 0)) or (v:WaterLevel() == 3 && v.MovementType != VJ_MOVETYPE_AQUATIC && v.MovementType != VJ_MOVETYPE_AERIAL) or (IsValid(ene) && (v:IsUnreachable(ene) or !v:CanBuildRoute(ene:GetPos(), nil, -1, ene, false)) && !v:Visible(ene)) then
                             //PrintMessage(HUD_PRINTCENTER, "Removing " .. VJ.GetName(v) .. ".")
                             SafeRemoveEntity(v)
                         end
