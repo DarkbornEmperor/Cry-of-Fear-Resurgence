@@ -48,11 +48,11 @@ local math_max = math.max
 local math_random = math.random
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:PreInit()
-    if GetConVar("VJ_COFR_Difficulty"):GetInt() == 1 then // Easy
+    if GetConVar("VJ_CoFR_Difficulty"):GetInt() == 1 then // Easy
         self.DirectDamage = 2
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 2 then // Medium
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 2 then // Medium
         self.DirectDamage = 4
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 3 or GetConVar("VJ_COFR_Difficulty"):GetInt() == 4 then // Difficult & Nightmare
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 3 or GetConVar("VJ_CoFR_Difficulty"):GetInt() == 4 then // Difficult & Nightmare
         self.DirectDamage = 6
     end
 end

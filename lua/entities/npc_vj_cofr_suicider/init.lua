@@ -11,7 +11,7 @@ ENT.VJ_NPC_Class = {"CLASS_CRY_OF_FEAR"}
 ENT.CanTurnWhileMoving = false
 ENT.BloodColor = VJ.BLOOD_COLOR_RED
 ENT.BloodParticle = "vj_cofr_blood_red"
-ENT.BloodDecal = "VJ_COFR_Blood_Red"
+ENT.BloodDecal = "VJ_CoFR_Blood_Red"
 ENT.HasMeleeAttack = false
 ENT.HasRangeAttack = true
 ENT.AnimTbl_RangeAttack = false
@@ -63,20 +63,20 @@ local math_random = math.random
 local math_rand = math.Rand
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:PreInit()
-    if GetConVar("VJ_COFR_Difficulty"):GetInt() == 1 then // Easy
+    if GetConVar("VJ_CoFR_Difficulty"):GetInt() == 1 then // Easy
         self.StartHealth = 25
         self.SuiciderDamage = 2
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 2 then // Medium
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 2 then // Medium
         self.StartHealth = 40
         self.SuiciderDamage = 5
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 3 then // Difficult
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 3 then // Difficult
         self.StartHealth = 50
         self.SuiciderDamage = 10
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 4 then // Nightmare
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 4 then // Nightmare
         self.StartHealth = 70
         self.SuiciderDamage = 20
     end
-    if GetConVar("VJ_COFR_Suicider_ExtraPistol"):GetInt() == 0 then self.Suicider_Glock = true self.Suicider_Ammo = 15 return end
+    if GetConVar("VJ_CoFR_Suicider_ExtraPistol"):GetInt() == 0 then self.Suicider_Glock = true self.Suicider_Ammo = 15 return end
     local Suicider_Type = math_random(1,2)
     if Suicider_Type == 1 then
         self.Suicider_Glock = true
@@ -105,13 +105,13 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:Init()
     if self.Suicider_Glock then
-        if GetConVar("VJ_COFR_Suicider_NewSound"):GetInt() == 1 && GetConVar("VJ_COFR_OldWepSounds"):GetInt() == 0 then
+        if GetConVar("VJ_CoFR_Suicider_NewSound"):GetInt() == 1 && GetConVar("VJ_CoFR_OldWepSounds"):GetInt() == 0 then
             self.SoundTbl_Glock = "VJ.CoFR_Glock.Single"
-        elseif GetConVar("VJ_COFR_Suicider_NewSound"):GetInt() == 0 && GetConVar("VJ_COFR_OldWepSounds"):GetInt() == 1 then
+        elseif GetConVar("VJ_CoFR_Suicider_NewSound"):GetInt() == 0 && GetConVar("VJ_CoFR_OldWepSounds"):GetInt() == 1 then
             self.SoundTbl_Glock = "VJ.CoFR_Glock_Old.Single"
         end
     end
-    if GetConVar("VJ_COFR_OldWepSounds"):GetInt() == 1 && self.Suicider_P345 then
+    if GetConVar("VJ_CoFR_OldWepSounds"):GetInt() == 1 && self.Suicider_P345 then
         self.SoundTbl_P345 = "VJ.CoFR_P345_Old.Single"
     end
     if math_random(1,2) == 1 then
@@ -146,7 +146,7 @@ function ENT:OnInput(key, activator, caller, data)
         elseif self.Suicider_Skin == 2 then self:SetBodygroup(0,5) end
         local myCenterPos = self:GetPos() + self:OBBCenter()
         local tr = util.TraceLine({start = myCenterPos, endpos = myCenterPos + vecZ50, filter = self})
-        util.Decal("VJ_COFR_Blood_Red", tr.HitPos + tr.HitNormal, tr.HitPos - tr.HitNormal, self)
+        util.Decal("VJ_CoFR_Blood_Red", tr.HitPos + tr.HitNormal, tr.HitPos - tr.HitNormal, self)
         if self.HasGibOnDeathEffects && self.Suicider_Skin != 3 && self.Suicider_Skin != 4 then
             local effectData = EffectData()
             effectData:SetOrigin(att.Pos)
@@ -225,7 +225,7 @@ function ENT:FireFX()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:DoImpactEffect(tr, damageType)
-    return VJ.COFR_Effect_Impact(tr)
+    return VJ.CoFR_Effect_Impact(tr)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:Controller_Initialize(ply, controlEnt)
@@ -258,7 +258,7 @@ function ENT:OnRangeAttackExecute(status, enemy, projectile)
         elseif self.Suicider_P345 then
             VJ.EmitSound(self, self.SoundTbl_P345)
         end
-        if GetConVar("VJ_COFR_Suicider_Ammo"):GetInt() == 1 then
+        if GetConVar("VJ_CoFR_Suicider_Ammo"):GetInt() == 1 then
             self.Suicider_Ammo = self.Suicider_Ammo - 1
             if self.Suicider_Ammo <= 1 && !self.Suicider_Suicide then self:Suicide() end
         end
@@ -266,7 +266,7 @@ function ENT:OnRangeAttackExecute(status, enemy, projectile)
             Src = attPos,
             Dir = aimPos,
             Spread = Vector(spread, spread, 0),
-            TracerName = "VJ_COFR_Tracer",
+            TracerName = "VJ_CoFR_Tracer",
             Damage = self:ScaleByDifficulty(self.SuiciderDamage),
             Force = 5,
             AmmoType = "Pistol"
@@ -277,7 +277,7 @@ function ENT:OnRangeAttackExecute(status, enemy, projectile)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnDamaged(dmginfo, hitgroup, status)
-    if GetConVar("VJ_COFR_Suicider_Headshot"):GetInt() == 0 then return end
+    if GetConVar("VJ_CoFR_Suicider_Headshot"):GetInt() == 0 then return end
     if status == "PreDamage" && hitgroup == HITGROUP_HEAD then
         dmginfo:SetDamage(self:Health())
     end
@@ -292,8 +292,8 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnDeath(dmginfo, hitgroup, status)
     if status == "Init" then
-        VJ_COFR_DeathCode(self)
-        VJ_COFR_StaticCorpseCheck(self)
+        VJ_CoFR_DeathCode(self)
+        VJ_CoFR_StaticCorpseCheck(self)
     elseif status == "DeathAnim" then
         if self:IsMoving() then
             self.AnimTbl_Death = ACT_DIESIMPLE
@@ -337,7 +337,7 @@ function ENT:HandleGibOnDeath(dmginfo, hitgroup)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:DropGlock()
-    if GetConVar("VJ_COFR_Suicider_DropGlock"):GetInt() == 0 or !file.Exists("lua/weapons/weapon_cof_glock.lua", "GAME") then return end
+    if GetConVar("VJ_CoFR_Suicider_DropGlock"):GetInt() == 0 or !file.Exists("lua/weapons/weapon_cof_glock.lua", "GAME") then return end
     self:SetBodygroup(1,1)
     local pistol = NULL
     if self.Suicider_Glock then
@@ -352,7 +352,7 @@ function ENT:DropGlock()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)
-    VJ_COFR_ApplyCorpse(self, corpse)
+    VJ_CoFR_ApplyCorpse(self, corpse)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnFootstepSound(moveType, sdFile)

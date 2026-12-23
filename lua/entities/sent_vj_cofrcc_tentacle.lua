@@ -98,7 +98,7 @@ function ENT:OnTakeDamage(dmginfo)
         spr:Fire("Kill", nil, 0.3)
 
         local tr = util.TraceLine({start = myPos, endpos = myPos + vecZ50, filter = self})
-        util.Decal("VJ_COFR_Blood_Red", tr.HitPos + tr.HitNormal, tr.HitPos - tr.HitNormal, self)
+        util.Decal("VJ_CoFR_Blood_Red", tr.HitPos + tr.HitNormal, tr.HitPos - tr.HitNormal, self)
 
         //ParticleEffect("vj_cofr_blood_red_large", myPos, self:GetAngles())
         self:EmitSound(VJ.PICK(sdBreak), 70)

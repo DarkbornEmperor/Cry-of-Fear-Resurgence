@@ -29,7 +29,7 @@ SWEP.Primary.Ammo = "357"
 SWEP.Primary.Sound = "VJ.CoFR_Revolver.Single"
 SWEP.PrimaryEffects_ShellType = "ShellEject"
 SWEP.PrimaryEffects_SpawnShells = false
-SWEP.Primary.TracerType = "VJ_COFR_Tracer"
+SWEP.Primary.TracerType = "VJ_CoFR_Tracer"
 SWEP.PrimaryEffects_MuzzleFlash = false
 
 local math_random = math.random
@@ -39,7 +39,7 @@ SWEP.DryFireSound =
     "vj_cofr/cof/weapons/weapon_fire_empty.wav"
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function SWEP:Init()
-    if GetConVar("VJ_COFR_OldWepSounds"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_OldWepSounds"):GetInt() == 1 then
         self.Primary.Sound = "VJ.CoFR_Revolver_Old.Single"
     end
     timer.Simple(0.1, function()
@@ -57,16 +57,16 @@ function SWEP:Init()
         end
     end)
     if IsValid(self:GetOwner()) && self:GetOwner():GetClass() == "npc_vj_cofr_purnell" then
-        if GetConVar("VJ_COFR_Difficulty"):GetInt() == 1 then // Easy
+        if GetConVar("VJ_CoFR_Difficulty"):GetInt() == 1 then // Easy
             self.Primary.Damage = 5
-        elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 2 then // Medium
+        elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 2 then // Medium
             self.Primary.Damage = 8
-        elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 3 then // Difficult
+        elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 3 then // Difficult
             self.Primary.Damage = 13
-        elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 4 then // Nightmare
+        elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 4 then // Nightmare
             self.Primary.Damage = 20
         end
-        if GetConVar("VJ_COFR_OldWepSounds"):GetInt() == 1 then
+        if GetConVar("VJ_CoFR_OldWepSounds"):GetInt() == 1 then
             self.NPC_ReloadSound =
                 "vj_cofr/cof/doctorboss/old/revolver_reload.wav"
         else
@@ -77,7 +77,7 @@ function SWEP:Init()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function SWEP:DoImpactEffect(tr, damageType)
-    return VJ.COFR_Effect_Impact(tr)
+    return VJ.CoFR_Effect_Impact(tr)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function SWEP:PrimaryAttackEffects(owner)

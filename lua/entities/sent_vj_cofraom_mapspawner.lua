@@ -95,7 +95,7 @@ function ENT:Initialize()
     self.nodePositions = {}
     self.navAreas = {}
 
-    for _, pos in pairs(VJ_COFR_NODEPOS) do
+    for _, pos in pairs(VJ_CoFR_NODEPOS) do
         if pos then table_insert(self.nodePositions, {Position = pos, Time = 0}) end
     end
 
@@ -121,21 +121,21 @@ function ENT:Initialize()
     self:SetNoDraw(true)
 
     local curTime = CurTime()
-    self.IsActivated = tobool(GetConVar("VJ_COFR_MapSpawner_Enabled"):GetInt())
-    self.COFR_SpawnDistance = GetConVar("VJ_COFR_MapSpawner_SpawnMax"):GetInt()
-    self.COFR_SpawnDistanceClose = GetConVar("VJ_COFR_MapSpawner_SpawnMin"):GetInt()
-    self.COFR_HordeChance = GetConVar("VJ_COFR_MapSpawner_HordeChance"):GetInt()
-    self.COFR_HordeCooldownMin = GetConVar("VJ_COFR_MapSpawner_HordeCooldownMin"):GetFloat()
-    self.COFR_HordeCooldownMax = GetConVar("VJ_COFR_MapSpawner_HordeCooldownMax"):GetFloat()
-    self.COFR_MaxMonster = GetConVar("VJ_COFR_MapSpawner_MaxMon"):GetInt()
-    self.COFR_MaxHordeSpawn = GetConVar("VJ_COFR_MapSpawner_HordeCount"):GetInt()
+    self.IsActivated = tobool(GetConVar("VJ_CoFR_MapSpawner_Enabled"):GetInt())
+    self.CoFR_SpawnDistance = GetConVar("VJ_CoFR_MapSpawner_SpawnMax"):GetInt()
+    self.CoFR_SpawnDistanceClose = GetConVar("VJ_CoFR_MapSpawner_SpawnMin"):GetInt()
+    self.CoFR_HordeChance = GetConVar("VJ_CoFR_MapSpawner_HordeChance"):GetInt()
+    self.CoFR_HordeCooldownMin = GetConVar("VJ_CoFR_MapSpawner_HordeCooldownMin"):GetFloat()
+    self.CoFR_HordeCooldownMax = GetConVar("VJ_CoFR_MapSpawner_HordeCooldownMax"):GetFloat()
+    self.CoFR_MaxMonster = GetConVar("VJ_CoFR_MapSpawner_MaxMon"):GetInt()
+    self.CoFR_MaxHordeSpawn = GetConVar("VJ_CoFR_MapSpawner_HordeCount"):GetInt()
     self.tbl_SpawnedNPCs = {}
     self.tbl_NPCsWithEnemies = {}
     self.tbl_SpawnedBossMonster = {}
     self.NextAICheckTime = curTime + 5
     self.NextMonsterSpawnTime = curTime + 1
     self.NextBossMonsterSpawnTime = curTime + math_random(10,20)
-    self.NextHordeSpawnTime = curTime + math_rand(self.COFR_HordeCooldownMin, self.COFR_HordeCooldownMax)
+    self.NextHordeSpawnTime = curTime + math_rand(self.CoFR_HordeCooldownMin, self.CoFR_HordeCooldownMax)
     self.DidStartMusic = false
     self.HordeSpawnRate = 0.19
     self.MaxBossMonster = 2
@@ -162,7 +162,7 @@ function ENT:FindCenterNavPoint(ent)
     for _, v in RandomPairs(self.navAreas) do
         local testPos = v:GetCenter()
         local dist = testPos:Distance(ent:GetPos())
-        if dist <= self.COFR_SpawnDistance && dist >= self.COFR_SpawnDistanceClose && !self:CheckVisibility(testPos, ent) then
+        if dist <= self.CoFR_SpawnDistance && dist >= self.CoFR_SpawnDistanceClose && !self:CheckVisibility(testPos, ent) then
             return testPos
         end
     end
@@ -176,7 +176,7 @@ function ENT:FindHiddenNavPoint(ent)
         if #hidingSpots <= 0 then continue end
         local testPos = VJ.PICK(hidingSpots)
         local dist = testPos:Distance(ent:GetPos())
-        if dist <= self.COFR_SpawnDistance && dist >= self.COFR_SpawnDistanceClose && !self:CheckVisibility(testPos, ent) then
+        if dist <= self.CoFR_SpawnDistance && dist >= self.CoFR_SpawnDistanceClose && !self:CheckVisibility(testPos, ent) then
             return testPos
         end
     end
@@ -187,7 +187,7 @@ function ENT:FindRandomNavPoint(ent)
     for _, v in RandomPairs(self.navAreas) do
         local testPos = v:GetRandomPoint()
         local dist = testPos:Distance(ent:GetPos())
-        if dist <= self.COFR_SpawnDistance && dist >= self.COFR_SpawnDistanceClose && !self:CheckVisibility(testPos, ent) then
+        if dist <= self.CoFR_SpawnDistance && dist >= self.CoFR_SpawnDistanceClose && !self:CheckVisibility(testPos, ent) then
             return testPos
         end
     end
@@ -203,7 +203,7 @@ function ENT:GetClosestNavPosition(ent, getHidden)
         if istable(hidingSpots) && #hidingSpots <= 0 then continue end
         local testPos = getHidden && VJ.PICK(v:GetHidingSpots()) or v:GetRandomPoint()
         local dist = ent:GetPos():Distance(testPos)
-        if dist < closestDist && (dist <= self.COFR_SpawnDistance && dist >= self.COFR_SpawnDistanceClose && !self:CheckVisibility(testPos, ent)) then
+        if dist < closestDist && (dist <= self.CoFR_SpawnDistance && dist >= self.CoFR_SpawnDistanceClose && !self:CheckVisibility(testPos, ent)) then
             closestDist = dist
             pos = testPos
         end
@@ -218,7 +218,7 @@ function ENT:GetClosestNodePosition(ent)
         if !self:IsNodeUsable(i) then continue end
         local testPos = self:GetNodePosition(i)
         local dist = ent:GetPos():Distance(testPos)
-        if dist < closestDist && (dist <= self.COFR_SpawnDistance && dist >= self.COFR_SpawnDistanceClose && !self:CheckVisibility(testPos, ent)) then
+        if dist < closestDist && (dist <= self.CoFR_SpawnDistance && dist >= self.CoFR_SpawnDistanceClose && !self:CheckVisibility(testPos, ent)) then
             closestDist = dist
             pos = testPos
         end
@@ -234,7 +234,7 @@ function ENT:FindRandomNodePosition(ent)
         if ent then
             return testPos
         else
-            if dist <= self.COFR_SpawnDistance && dist >= self.COFR_SpawnDistanceClose && !self:CheckVisibility(testPos, ent) then
+            if dist <= self.CoFR_SpawnDistance && dist >= self.CoFR_SpawnDistanceClose && !self:CheckVisibility(testPos, ent) then
                 return testPos
             end
         end
@@ -271,7 +271,7 @@ function ENT:FindEnemy()
     local tbl = {}
     for _, v in pairs(ents.GetAll()) do
         if v.VJ_ID_Living && v:Health() > 0 && !v:IsFlagSet(FL_NOTARGET) then
-            if GetConVar("VJ_COFR_CoFvsAoM"):GetInt() == 0 && (v.VJ_NPC_Class && !VJ.HasValue(v.VJ_NPC_Class, "CLASS_CRY_OF_FEAR") or true) or GetConVar("VJ_COFR_CoFvsAoM"):GetInt() == 1 && (v.VJ_NPC_Class && !VJ.HasValue(v.VJ_NPC_Class, "CLASS_AFRAID_OF_MONSTERS") or true) then
+            if GetConVar("VJ_CoFR_CoFvsAoM"):GetInt() == 0 && (v.VJ_NPC_Class && !VJ.HasValue(v.VJ_NPC_Class, "CLASS_CRY_OF_FEAR") or true) or GetConVar("VJ_CoFR_CoFvsAoM"):GetInt() == 1 && (v.VJ_NPC_Class && !VJ.HasValue(v.VJ_NPC_Class, "CLASS_AFRAID_OF_MONSTERS") or true) then
                 table_insert(tbl, v)
             end
         end
@@ -309,27 +309,27 @@ function ENT:CheckEnemyDistance(ent, remove)
             visible = true -- Visible to someone, don't bother removing
         end
     end
-    if closestDist >= GetConVar("VJ_COFR_MapSpawner_SpawnMax"):GetInt() + 1000 && !visible && !remove then
+    if closestDist >= GetConVar("VJ_CoFR_MapSpawner_SpawnMax"):GetInt() + 1000 && !visible && !remove then
         SafeRemoveEntity(ent)
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:Think()
-    self.IsActivated = GetConVar("VJ_COFR_MapSpawner_Enabled"):GetInt()
+    self.IsActivated = GetConVar("VJ_CoFR_MapSpawner_Enabled"):GetInt()
     if self.IsActivated then
         local curTime = CurTime()
         -- Manage ConVar data
-        self.COFR_SpawnDistance = GetConVar("VJ_COFR_MapSpawner_SpawnMax"):GetInt()
-        self.COFR_SpawnDistanceClose = GetConVar("VJ_COFR_MapSpawner_SpawnMin"):GetInt()
-        self.COFR_HordeChance = GetConVar("VJ_COFR_MapSpawner_HordeChance"):GetInt()
-        self.COFR_HordeCooldownMin = GetConVar("VJ_COFR_MapSpawner_HordeCooldownMin"):GetFloat()
-        self.COFR_HordeCooldownMax = GetConVar("VJ_COFR_MapSpawner_HordeCooldownMax"):GetFloat()
-        self.COFR_MaxMonster = GetConVar("VJ_COFR_MapSpawner_MaxMon"):GetInt()
-        self.COFR_MaxHordeSpawn = GetConVar("VJ_COFR_MapSpawner_HordeCount"):GetInt()
-        //self.AI_RefreshTime = GetConVar("VJ_COFR_MapSpawner_RefreshRate"):GetInt()
+        self.CoFR_SpawnDistance = GetConVar("VJ_CoFR_MapSpawner_SpawnMax"):GetInt()
+        self.CoFR_SpawnDistanceClose = GetConVar("VJ_CoFR_MapSpawner_SpawnMin"):GetInt()
+        self.CoFR_HordeChance = GetConVar("VJ_CoFR_MapSpawner_HordeChance"):GetInt()
+        self.CoFR_HordeCooldownMin = GetConVar("VJ_CoFR_MapSpawner_HordeCooldownMin"):GetFloat()
+        self.CoFR_HordeCooldownMax = GetConVar("VJ_CoFR_MapSpawner_HordeCooldownMax"):GetFloat()
+        self.CoFR_MaxMonster = GetConVar("VJ_CoFR_MapSpawner_MaxMon"):GetInt()
+        self.CoFR_MaxHordeSpawn = GetConVar("VJ_CoFR_MapSpawner_HordeCount"):GetInt()
+        //self.AI_RefreshTime = GetConVar("VJ_CoFR_MapSpawner_RefreshRate"):GetInt()
 
         -- Ambient system
-        if GetConVar("VJ_COFR_MapSpawner_Ambience"):GetInt() == 1 then
+        if GetConVar("VJ_CoFR_MapSpawner_Ambience"):GetInt() == 1 then
             if self.NextAmbientSoundT < curTime && math_random(1,30) == 1 then
                 local pickAmbient = VJ.PICK(ambient)
                 if navmesh && navmesh.IsLoaded() then
@@ -342,9 +342,9 @@ function ENT:Think()
                         sdTarg:Spawn()
                         local ambientSd = CreateSound(sdTarg, pickAmbient)
                         if ambientSd then
-                            ambientSd:SetSoundLevel(GetConVar("VJ_COFR_MapSpawner_AmbienceVolume"):GetFloat())
+                            ambientSd:SetSoundLevel(GetConVar("VJ_CoFR_MapSpawner_AmbienceVolume"):GetFloat())
                             ambientSd:Play()
-                            self.COFR_Ambient = ambientSd
+                            self.CoFR_Ambient = ambientSd
                             timer.Simple(SoundDuration(pickAmbient), function() if IsValid(sdTarg) then sdTarg:Remove() end end)
                         end
                     end
@@ -358,9 +358,9 @@ function ENT:Think()
                         sdTarg:Spawn()
                         local ambientSd = CreateSound(sdTarg, pickAmbient)
                         if ambientSd then
-                            ambientSd:SetSoundLevel(GetConVar("VJ_COFR_MapSpawner_AmbienceVolume"):GetFloat())
+                            ambientSd:SetSoundLevel(GetConVar("VJ_CoFR_MapSpawner_AmbienceVolume"):GetFloat())
                             ambientSd:Play()
-                            self.COFR_Ambient = ambientSd
+                            self.CoFR_Ambient = ambientSd
                             timer.Simple(SoundDuration(pickAmbient), function() if IsValid(sdTarg) then sdTarg:Remove() end end)
                         end
                     end
@@ -443,16 +443,16 @@ function ENT:Think()
         end
 
         -- Manages Music
-        if GetConVar("VJ_COFR_MapSpawner_Music"):GetInt() == 1 then self:DoMusic(false) end
+        if GetConVar("VJ_CoFR_MapSpawner_Music"):GetInt() == 1 then self:DoMusic(false) end
 
         -- Spawns AI
         if curTime > self.NextMonsterSpawnTime then
-            if #self.tbl_SpawnedNPCs >= self.COFR_MaxMonster - self.COFR_MaxHordeSpawn then return end -- Makes sure that we can at least spawn a mob when it's time
+            if #self.tbl_SpawnedNPCs >= self.CoFR_MaxMonster - self.CoFR_MaxHordeSpawn then return end -- Makes sure that we can at least spawn a mob when it's time
             self:SpawnMonster(self:PickMonster(self.Monster), self:FindSpawnPosition(false))
-            self.NextMonsterSpawnTime = curTime + math_rand(GetConVar("VJ_COFR_MapSpawner_DelayMin"):GetFloat(), GetConVar("VJ_COFR_MapSpawner_DelayMax"):GetFloat())
+            self.NextMonsterSpawnTime = curTime + math_rand(GetConVar("VJ_CoFR_MapSpawner_DelayMin"):GetFloat(), GetConVar("VJ_CoFR_MapSpawner_DelayMax"):GetFloat())
         end
 
-        if GetConVar("VJ_COFR_MapSpawner_Boss"):GetInt() == 1 then
+        if GetConVar("VJ_CoFR_MapSpawner_Boss"):GetInt() == 1 then
             if curTime > self.NextBossMonsterSpawnTime then
                 self:SpawnBossMonster(self:PickMonster(self.Boss), self:FindSpawnPosition(true))
                 self.NextBossMonsterSpawnTime = curTime + math_random(10,20)
@@ -460,16 +460,16 @@ function ENT:Think()
         end
 
         -- Spawns Hordes
-        if self.COFR_MaxHordeSpawn <= 0 then return end
-        if curTime > self.NextHordeSpawnTime && math_random(1, self.COFR_HordeChance) == 1 then
-            for i = 1, self.COFR_MaxHordeSpawn do
+        if self.CoFR_MaxHordeSpawn <= 0 then return end
+        if curTime > self.NextHordeSpawnTime && math_random(1, self.CoFR_HordeChance) == 1 then
+            for i = 1, self.CoFR_MaxHordeSpawn do
                 timer.Simple(self.HordeSpawnRate * i, function() -- Help with lag when spawning
                     if IsValid(self) then
                         self:SpawnMonster(self:PickMonster(self.Monster), self:FindSpawnPosition(true, true), true)
                     end
                 end)
             end
-            self.NextHordeSpawnTime = curTime + math_rand(self.COFR_HordeCooldownMin, self.COFR_HordeCooldownMax)
+            self.NextHordeSpawnTime = curTime + math_rand(self.CoFR_HordeCooldownMin, self.CoFR_HordeCooldownMax)
         end
     end
 end
@@ -484,9 +484,9 @@ function ENT:DoMusic(stop)
                 local pickMusic = VJ.PICK(music)
                 local musicSd = CreateSound(v, pickMusic)
                 if musicSd then
-                    musicSd:SetSoundLevel(GetConVar("VJ_COFR_MapSpawner_MusicVolume"):GetFloat())
+                    musicSd:SetSoundLevel(GetConVar("VJ_CoFR_MapSpawner_MusicVolume"):GetFloat())
                     musicSd:Play()
-                    self.COFR_Music = musicSd
+                    self.CoFR_Music = musicSd
                     timer.Simple(SoundDuration(pickMusic), function() if IsValid(self) && self.DidStartMusic then self.DidStartMusic = false end end)
                 end
                 self.NextMusicT = curTime + SoundDuration(pickMusic)
@@ -494,7 +494,7 @@ function ENT:DoMusic(stop)
         end
         if stop && self.DidStartMusic then
             self.DidStartMusic = false
-            self.COFR_Music:Stop()
+            self.CoFR_Music:Stop()
         end
     end
 end
@@ -531,7 +531,7 @@ end
 function ENT:SpawnMonster(ent, pos, isMob)
     if !ent then return end
     if pos == nil or !pos then return end
-    if #self.tbl_SpawnedNPCs >= self.COFR_MaxMonster then return end
+    if #self.tbl_SpawnedNPCs >= self.CoFR_MaxMonster then return end
 
     local monEnt = ents.Create(ent)
     monEnt:SetPos(pos + Vector(0, 0, 10))
@@ -582,7 +582,7 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnRemove()
     self:DoMusic(true)
-    VJ.STOPSOUND(self.COFR_Ambient)
+    VJ.STOPSOUND(self.CoFR_Ambient)
     for _, object in ipairs(self.tbl_SpawnedNPCs) do
         if IsValid(object) then object:Remove() end
     end

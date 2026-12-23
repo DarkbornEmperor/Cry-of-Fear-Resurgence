@@ -23,7 +23,7 @@ if !SERVER then return end
 ENT.Model = "models/vj_cofr/cof/hookedhead.mdl"
 ENT.DoesDirectDamage = true
 ENT.DirectDamageType = DMG_SLASH
-ENT.CollisionDecal = "VJ_COFR_Blood_Red_Large"
+ENT.CollisionDecal = "VJ_CoFR_Blood_Red_Large"
 ENT.SoundTbl_OnCollide =
     "vj_cofr/cof/carcass/rb_headhit.wav"
 
@@ -38,13 +38,13 @@ ENT.Head_NextThink = 0
 local math_rand = math.Rand
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:PreInit()
-    if GetConVar("VJ_COFR_Difficulty"):GetInt() == 1 then // Easy
+    if GetConVar("VJ_CoFR_Difficulty"):GetInt() == 1 then // Easy
         self.DirectDamage = 4
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 2 then // Medium
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 2 then // Medium
         self.DirectDamage = 6
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 3 then // Difficult
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 3 then // Difficult
         self.DirectDamage = 10
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 4 then // Nightmare
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 4 then // Nightmare
         self.DirectDamage = 15
     end
 end

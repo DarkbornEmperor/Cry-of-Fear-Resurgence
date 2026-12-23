@@ -240,12 +240,12 @@ VJ.AddEntity("Pills", "sent_vj_cofraom_pills", spawnCategory)
 VJ.AddEntity("Pills (Dark Assistance)", "sent_vj_cofraom_pills_da", spawnCategory)
 
 -- Decals
-game.AddDecal("VJ_COFR_Blood_Red", {"vj_cofr/decals/cof_blood01", "vj_cofr/decals/cof_blood02", "vj_cofr/decals/cof_blood03", "vj_cofr/decals/cof_blood04", "vj_cofr/decals/cof_blood05", "vj_cofr/decals/cof_blood06", "vj_cofr/decals/cof_blood07"})
-game.AddDecal("VJ_COFR_Blood_Red_Large", {"vj_cofr/decals/cof_bigblood01", "vj_cofr/decals/cof_bigblood02"})
-game.AddDecal("VJ_COFR_Spit", {"vj_cofr/decals/cof_spit01", "vj_cofr/decals/cof_spit02"})
-game.AddDecal("VJ_COFR_Scorch_Small", {"vj_cofr/decals/smscorch1", "vj_cofr/decals/smscorch2", "vj_cofr/decals/smscorch3"})
-game.AddDecal("VJ_COFR_Scorch", {"vj_cofr/decals/scorch1", "vj_cofr/decals/scorch2", "vj_cofr/decals/scorch3"})
-game.AddDecal("VJ_COFR_Impact", {"vj_cofr/decals/shot1", "vj_cofr/decals/shot2", "vj_cofr/decals/shot3", "vj_cofr/decals/shot4", "vj_cofr/decals/shot5"})
+game.AddDecal("VJ_CoFR_Blood_Red", {"vj_cofr/decals/cof_blood01", "vj_cofr/decals/cof_blood02", "vj_cofr/decals/cof_blood03", "vj_cofr/decals/cof_blood04", "vj_cofr/decals/cof_blood05", "vj_cofr/decals/cof_blood06", "vj_cofr/decals/cof_blood07"})
+game.AddDecal("VJ_CoFR_Blood_Red_Large", {"vj_cofr/decals/cof_bigblood01", "vj_cofr/decals/cof_bigblood02"})
+game.AddDecal("VJ_CoFR_Spit", {"vj_cofr/decals/cof_spit01", "vj_cofr/decals/cof_spit02"})
+game.AddDecal("VJ_CoFR_Scorch_Small", {"vj_cofr/decals/smscorch1", "vj_cofr/decals/smscorch2", "vj_cofr/decals/smscorch3"})
+game.AddDecal("VJ_CoFR_Scorch", {"vj_cofr/decals/scorch1", "vj_cofr/decals/scorch2", "vj_cofr/decals/scorch3"})
+game.AddDecal("VJ_CoFR_Impact", {"vj_cofr/decals/shot1", "vj_cofr/decals/shot2", "vj_cofr/decals/shot3", "vj_cofr/decals/shot4", "vj_cofr/decals/shot5"})
 
 -- Particles
 VJ.AddParticle("particles/vj_cofr_blood.pcf", {
@@ -264,12 +264,12 @@ VJ.AddParticle("particles/vj_cofr_weaponparticles.pcf", {
 })
 
 -- Add to paint tool
-list.Add("PaintMaterials", "VJ_COFR_Blood_Red")
-list.Add("PaintMaterials", "VJ_COFR_Blood_Red_Large")
-list.Add("PaintMaterials", "VJ_COFR_Spit")
-list.Add("PaintMaterials", "VJ_COFR_Scorch_Small")
-list.Add("PaintMaterials", "VJ_COFR_Scorch")
-list.Add("PaintMaterials", "VJ_COFR_Impact")
+list.Add("PaintMaterials", "VJ_CoFR_Blood_Red")
+list.Add("PaintMaterials", "VJ_CoFR_Blood_Red_Large")
+list.Add("PaintMaterials", "VJ_CoFR_Spit")
+list.Add("PaintMaterials", "VJ_CoFR_Scorch_Small")
+list.Add("PaintMaterials", "VJ_CoFR_Scorch")
+list.Add("PaintMaterials", "VJ_CoFR_Impact")
 
 -- Precache
 util.PrecacheModel("models/vj_cofr/aom/gibs/agib1.mdl")
@@ -706,64 +706,64 @@ sound.Add({
 })
 
 -- ConVars
-VJ.AddConVar("VJ_COFR_Difficulty", 2, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Boss_Music", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_CoFvsAoM", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Simon_Costumes", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_BookSimon_Normal", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Twitcher_Invisible", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Twitcher_RandomSounds", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Addiction_SelfDamage", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Addiction_SwitchMelee", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Mace_Damage", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Sawcrazy_RadiusDamage", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_FaceHead_SummonFaceless", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Slower_HeadGib", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Suicider_DropGlock", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_DropAmmo", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Suicider_Ammo", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Suicider_Headshot", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Ghost_SlowSound", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Flashlight", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Suicider_ExtraPistol", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Suicider_NewSound", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_OldWepSounds", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Human_MeleeWep", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Human_WepSwitch", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Human_Regen", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Human_ReloadCover", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Human_ReloadRun", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Human_OriginalWepDamage", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_Boss_Spawner", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_CustomCampaign_Spawner", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_JoeBiden", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddClientConVar("VJ_COFR_SparkFX", 0, "Create GoldSrc-Style Sparks On Metal Surfaces")
+VJ.AddConVar("VJ_CoFR_Difficulty", 2, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Boss_Music", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_CoFvsAoM", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Simon_Costumes", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_BookSimon_Normal", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Twitcher_Invisible", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Twitcher_RandomSounds", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Addiction_SelfDamage", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Addiction_SwitchMelee", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Mace_Damage", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Sawcrazy_RadiusDamage", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_FaceHead_SummonFaceless", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Slower_HeadGib", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Suicider_DropGlock", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_DropAmmo", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Suicider_Ammo", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Suicider_Headshot", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Ghost_SlowSound", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Flashlight", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Suicider_ExtraPistol", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Suicider_NewSound", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_OldWepSounds", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Human_MeleeWep", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Human_WepSwitch", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Human_Regen", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Human_ReloadCover", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Human_ReloadRun", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Human_OriginalWepDamage", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_Boss_Spawner", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_CustomCampaign_Spawner", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_JoeBiden", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddClientConVar("VJ_CoFR_SparkFX", 0, "Create GoldSrc-Style Sparks On Metal Surfaces")
 
 -- Map Spawner ConVars
-VJ.AddClientConVar("VJ_COFR_MapSpawner_Music", 1, "Music For Map Spawner")
-VJ.AddClientConVar("VJ_COFR_MapSpawner_Ambience", 1, "Ambience For Map Spawner")
-VJ.AddClientConVar("VJ_COFR_MapSpawner_MusicVolume", 50, "Adjust Music Volume For Map Spawner")
-VJ.AddClientConVar("VJ_COFR_MapSpawner_AmbienceVolume", 100, "Adjust Ambience Volume For Map Spawner")
-VJ.AddConVar("VJ_COFR_MapSpawner_Enabled", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_MapSpawner_Boss", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_MapSpawner_CustomCampaign", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_MapSpawner_MaxMon", 80, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_MapSpawner_HordeCount", 35, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_MapSpawner_SpawnMax", 2000, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_MapSpawner_SpawnMin", 650, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_MapSpawner_HordeChance", 100, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_MapSpawner_HordeCooldownMin", 120, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_MapSpawner_HordeCooldownMax", 180, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_MapSpawner_DelayMin", 0.85, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
-VJ.AddConVar("VJ_COFR_MapSpawner_DelayMax", 3, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddClientConVar("VJ_CoFR_MapSpawner_Music", 1, "Music For Map Spawner")
+VJ.AddClientConVar("VJ_CoFR_MapSpawner_Ambience", 1, "Ambience For Map Spawner")
+VJ.AddClientConVar("VJ_CoFR_MapSpawner_MusicVolume", 50, "Adjust Music Volume For Map Spawner")
+VJ.AddClientConVar("VJ_CoFR_MapSpawner_AmbienceVolume", 100, "Adjust Ambience Volume For Map Spawner")
+VJ.AddConVar("VJ_CoFR_MapSpawner_Enabled", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_MapSpawner_Boss", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_MapSpawner_CustomCampaign", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_MapSpawner_MaxMon", 80, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_MapSpawner_HordeCount", 35, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_MapSpawner_SpawnMax", 2000, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_MapSpawner_SpawnMin", 650, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_MapSpawner_HordeChance", 100, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_MapSpawner_HordeCooldownMin", 120, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_MapSpawner_HordeCooldownMax", 180, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_MapSpawner_DelayMin", 0.85, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
+VJ.AddConVar("VJ_CoFR_MapSpawner_DelayMax", 3, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
 
 if CLIENT then
     -- Main Configure Menu
-    hook.Add("PopulateToolMenu", "VJ_ADDTOMENU_COFR", function()
+    hook.Add("PopulateToolMenu", "VJ_ADDTOMENU_CoFR", function()
         spawnmenu.AddToolMenuOption("DrVrej", "SNPC Configures", "CoFR - Main", "CoFR - Main", "", "", function(panel)
-            panel:AddControl("Button", {Text = "#vjbase.menu.general.reset.everything", Command = "VJ_COFR_SparkFX 0"})
+            panel:AddControl("Button", {Text = "#vjbase.menu.general.reset.everything", Command = "VJ_CoFR_SparkFX 0"})
             panel:Help("Client-Side Options:")
-            panel:CheckBox("Enable GoldSrc-Style Sparks On Metal Surfaces?", "VJ_COFR_SparkFX")
+            panel:CheckBox("Enable GoldSrc-Style Sparks On Metal Surfaces?", "VJ_CoFR_SparkFX")
             panel:ControlHelp("Applies ONLY to CoFR weapons!")
             if !game.SinglePlayer() && !LocalPlayer():IsAdmin() then
                 panel:Help("#vjbase.menu.general.admin.not")
@@ -772,7 +772,7 @@ if CLIENT then
             end
             panel:Help("#vjbase.menu.general.admin.only")
             panel:Help("#vjbase.menu.general.npc.note.future")
-            panel:AddControl("Button", {Text = "#vjbase.menu.general.reset.everything", Command = "VJ_COFR_Difficulty 2\nVJ_COFR_Boss_Music 1\nVJ_COFR_CoFvsAoM 0\nVJ_COFR_Simon_Costumes 0\nVJ_COFR_BookSimon_Normal 1\nVJ_COFR_Twitcher_Invisible 1\nVJ_COFR_Twitcher_RandomSounds 0\nVJ_COFR_Addiction_SelfDamage 1\nVJ_COFR_Addiction_SwitchMelee 1\nVJ_COFR_Mace_Damage 1\nVJ_COFR_Sawcrazy_RadiusDamage 1\nVJ_COFR_FaceHead_SummonFaceless 1\nVJ_COFR_Slower_HeadGib 1\nVJ_COFR_Suicider_Ammo 1\nVJ_COFR_Suicider_DropGlock 0\nVJ_COFR_DropAmmo 0\nVJ_COFR_Suicider_Headshot 1\nVJ_COFR_Ghost_SlowSound 1\nVJ_COFR_Flashlight 0\nVJ_COFR_Suicider_ExtraPistol 0\nVJ_COFR_Suicider_NewSound 1\nVJ_COFR_OldWepSounds 0\nVJ_COFR_Human_MeleeWep 1\nVJ_COFR_Human_WepSwitch 1\nVJ_COFR_Human_Regen 0\nVJ_COFR_Human_ReloadCover 0\nVJ_COFR_Human_ReloadRun 1\nVJ_COFR_Human_OriginalWepDamage 1\nVJ_COFR_Boss_Spawner 0\nVJ_COFR_CustomCampaign_Spawner 0\nVJ_COFR_JoeBiden 0"})
+            panel:AddControl("Button", {Text = "#vjbase.menu.general.reset.everything", Command = "VJ_CoFR_Difficulty 2\nVJ_CoFR_Boss_Music 1\nVJ_CoFR_CoFvsAoM 0\nVJ_CoFR_Simon_Costumes 0\nVJ_CoFR_BookSimon_Normal 1\nVJ_CoFR_Twitcher_Invisible 1\nVJ_CoFR_Twitcher_RandomSounds 0\nVJ_CoFR_Addiction_SelfDamage 1\nVJ_CoFR_Addiction_SwitchMelee 1\nVJ_CoFR_Mace_Damage 1\nVJ_CoFR_Sawcrazy_RadiusDamage 1\nVJ_CoFR_FaceHead_SummonFaceless 1\nVJ_CoFR_Slower_HeadGib 1\nVJ_CoFR_Suicider_Ammo 1\nVJ_CoFR_Suicider_DropGlock 0\nVJ_CoFR_DropAmmo 0\nVJ_CoFR_Suicider_Headshot 1\nVJ_CoFR_Ghost_SlowSound 1\nVJ_CoFR_Flashlight 0\nVJ_CoFR_Suicider_ExtraPistol 0\nVJ_CoFR_Suicider_NewSound 1\nVJ_CoFR_OldWepSounds 0\nVJ_CoFR_Human_MeleeWep 1\nVJ_CoFR_Human_WepSwitch 1\nVJ_CoFR_Human_Regen 0\nVJ_CoFR_Human_ReloadCover 0\nVJ_CoFR_Human_ReloadRun 1\nVJ_CoFR_Human_OriginalWepDamage 1\nVJ_CoFR_Boss_Spawner 0\nVJ_CoFR_CustomCampaign_Spawner 0\nVJ_CoFR_JoeBiden 0"})
 
             local difList_Text = vgui.Create("DLabel", panel)
             difList_Text:SetText("#vjbase.menu.npc.settings.gen.difficulty.header")
@@ -781,57 +781,57 @@ if CLIENT then
             difList:SetHeight(25)
             difList:Dock(TOP)
             difList:SetSortItems(false)
-            difList:AddOption("Easy", {VJ_COFR_Difficulty = "1"})
-            difList:AddOption("Medium", {VJ_COFR_Difficulty = "2"})
-            difList:AddOption("Difficult", {VJ_COFR_Difficulty = "3"})
-            difList:AddOption("Nightmare", {VJ_COFR_Difficulty = "4"})
+            difList:AddOption("Easy", {VJ_CoFR_Difficulty = "1"})
+            difList:AddOption("Medium", {VJ_CoFR_Difficulty = "2"})
+            difList:AddOption("Difficult", {VJ_CoFR_Difficulty = "3"})
+            difList:AddOption("Nightmare", {VJ_CoFR_Difficulty = "4"})
             panel:AddItem(difList_Text, difList)
 
             panel:Help("Server-Side Options:")
-            panel:CheckBox("Enable Boss Music?", "VJ_COFR_Boss_Music")
-            panel:CheckBox("Enable AoM & CoF Enemies Being Hostile To Each Other?", "VJ_COFR_CoFvsAoM")
-            panel:CheckBox("Enable Hoodie Skins For Simon?", "VJ_COFR_Simon_Costumes")
-            panel:CheckBox("Enable Only Original Weapons For Book Simon?", "VJ_COFR_BookSimon_Normal")
-            panel:CheckBox("Enable Transparent/Invisible Twitchers?", "VJ_COFR_Twitcher_Invisible")
-            panel:CheckBox("Enable Random Sounds For Twitchers?", "VJ_COFR_Twitcher_RandomSounds")
-            panel:CheckBox("Enable Original Damage Method For The Addiction?", "VJ_COFR_Addiction_SelfDamage")
-            panel:CheckBox("Enable Melee Switching For The Addiction Randomly?", "VJ_COFR_Addiction_SwitchMelee")
-            panel:CheckBox("Enable Original Damage Method For Mace?", "VJ_COFR_Mace_Damage")
-            panel:CheckBox("Enable Radius Damage For Sawcrazy?", "VJ_COFR_Sawcrazy_RadiusDamage")
-            panel:CheckBox("Enable The Face Summoning Faceless?", "VJ_COFR_FaceHead_SummonFaceless")
-            panel:CheckBox("Enable Head Gibbing For Slowers?", "VJ_COFR_Slower_HeadGib")
-            panel:CheckBox("Enable Suiciders Running Out Of Ammo?", "VJ_COFR_Suicider_Ammo")
-            panel:CheckBox("Enable Suiciders Dropping Glocks/P345s On Death?", "VJ_COFR_Suicider_DropGlock")
+            panel:CheckBox("Enable Boss Music?", "VJ_CoFR_Boss_Music")
+            panel:CheckBox("Enable AoM & CoF Enemies Being Hostile To Each Other?", "VJ_CoFR_CoFvsAoM")
+            panel:CheckBox("Enable Hoodie Skins For Simon?", "VJ_CoFR_Simon_Costumes")
+            panel:CheckBox("Enable Only Original Weapons For Book Simon?", "VJ_CoFR_BookSimon_Normal")
+            panel:CheckBox("Enable Transparent/Invisible Twitchers?", "VJ_CoFR_Twitcher_Invisible")
+            panel:CheckBox("Enable Random Sounds For Twitchers?", "VJ_CoFR_Twitcher_RandomSounds")
+            panel:CheckBox("Enable Original Damage Method For The Addiction?", "VJ_CoFR_Addiction_SelfDamage")
+            panel:CheckBox("Enable Melee Switching For The Addiction Randomly?", "VJ_CoFR_Addiction_SwitchMelee")
+            panel:CheckBox("Enable Original Damage Method For Mace?", "VJ_CoFR_Mace_Damage")
+            panel:CheckBox("Enable Radius Damage For Sawcrazy?", "VJ_CoFR_Sawcrazy_RadiusDamage")
+            panel:CheckBox("Enable The Face Summoning Faceless?", "VJ_CoFR_FaceHead_SummonFaceless")
+            panel:CheckBox("Enable Head Gibbing For Slowers?", "VJ_CoFR_Slower_HeadGib")
+            panel:CheckBox("Enable Suiciders Running Out Of Ammo?", "VJ_CoFR_Suicider_Ammo")
+            panel:CheckBox("Enable Suiciders Dropping Glocks/P345s On Death?", "VJ_CoFR_Suicider_DropGlock")
             panel:ControlHelp("Note: Requires CoF Weapon Pack.")
-            panel:CheckBox("Enable NPCs Dropping Items On Death?", "VJ_COFR_DropAmmo")
+            panel:CheckBox("Enable NPCs Dropping Items On Death?", "VJ_CoFR_DropAmmo")
             panel:ControlHelp("Note: Requires CoF Weapon Pack.")
-            panel:CheckBox("Enable Instant Headshot Death For Suicider?", "VJ_COFR_Suicider_Headshot")
-            panel:CheckBox("Enable Ghost's Tinnitus Sound After Being Hit?", "VJ_COFR_Ghost_SlowSound")
-            panel:CheckBox("Enable Flashlight For Assistor & Police Officers?", "VJ_COFR_Flashlight")
-            panel:CheckBox("Enable P345 For Suiciders?", "VJ_COFR_Suicider_ExtraPistol")
-            panel:CheckBox("Enable Updated Glock Sound For Suiciders & Book Simon?", "VJ_COFR_Suicider_NewSound")
+            panel:CheckBox("Enable Instant Headshot Death For Suicider?", "VJ_CoFR_Suicider_Headshot")
+            panel:CheckBox("Enable Ghost's Tinnitus Sound After Being Hit?", "VJ_CoFR_Ghost_SlowSound")
+            panel:CheckBox("Enable Flashlight For Assistor & Police Officers?", "VJ_CoFR_Flashlight")
+            panel:CheckBox("Enable P345 For Suiciders?", "VJ_CoFR_Suicider_ExtraPistol")
+            panel:CheckBox("Enable Updated Glock Sound For Suiciders & Book Simon?", "VJ_CoFR_Suicider_NewSound")
             panel:ControlHelp("Note: Be sure to only have one option enabled for Suicider & Book Simon weapon sounds.")
-            panel:CheckBox("Enable Old Weapon Sounds?", "VJ_COFR_OldWepSounds")
+            panel:CheckBox("Enable Old Weapon Sounds?", "VJ_CoFR_OldWepSounds")
             panel:ControlHelp("Note: Be sure to only have one option enabled for Suicider & Book Simon weapon sounds.")
-            panel:CheckBox("Enable Human NPCs Spawning With Melee Weapons?", "VJ_COFR_Human_MeleeWep")
-            panel:CheckBox("Enable Human NPCs Switching Weapons?", "VJ_COFR_Human_WepSwitch")
-            panel:CheckBox("Enable Human NPCs Having HP Regen?", "VJ_COFR_Human_Regen")
-            panel:CheckBox("Enable Human NPCs Finding Cover To Reload?", "VJ_COFR_Human_ReloadCover")
-            panel:CheckBox("Enable Human NPCs Moving While Reloading?", "VJ_COFR_Human_ReloadRun")
-            panel:CheckBox("Enable Original Weapon Damage For Certain Weapons?", "VJ_COFR_Human_OriginalWepDamage")
+            panel:CheckBox("Enable Human NPCs Spawning With Melee Weapons?", "VJ_CoFR_Human_MeleeWep")
+            panel:CheckBox("Enable Human NPCs Switching Weapons?", "VJ_CoFR_Human_WepSwitch")
+            panel:CheckBox("Enable Human NPCs Having HP Regen?", "VJ_CoFR_Human_Regen")
+            panel:CheckBox("Enable Human NPCs Finding Cover To Reload?", "VJ_CoFR_Human_ReloadCover")
+            panel:CheckBox("Enable Human NPCs Moving While Reloading?", "VJ_CoFR_Human_ReloadRun")
+            panel:CheckBox("Enable Original Weapon Damage For Certain Weapons?", "VJ_CoFR_Human_OriginalWepDamage")
             panel:ControlHelp("Ex: AoM Deagle & Revolver")
-            panel:CheckBox("Enable Bosses Spawning From Spawners?", "VJ_COFR_Boss_Spawner")
-            panel:CheckBox("Enable Custom Campaign NPCs Spawning From Spawners?", "VJ_COFR_CustomCampaign_Spawner")
-            panel:CheckBox("Enable Joe Biden Mode For Carcass?", "VJ_COFR_JoeBiden")
+            panel:CheckBox("Enable Bosses Spawning From Spawners?", "VJ_CoFR_Boss_Spawner")
+            panel:CheckBox("Enable Custom Campaign NPCs Spawning From Spawners?", "VJ_CoFR_CustomCampaign_Spawner")
+            panel:CheckBox("Enable Joe Biden Mode For Carcass?", "VJ_CoFR_JoeBiden")
         end)
         -- Map Spawner Configure Menu
         spawnmenu.AddToolMenuOption("DrVrej", "SNPC Configures", "CoFR - Map Spawner", "CoFR - Map Spawner", "", "", function(panel)
-            panel:AddControl("Button", {Text = "#vjbase.menu.general.reset.everything", Command = "VJ_COFR_MapSpawner_Music 1\nVJ_COFR_MapSpawner_Ambience 1\nVJ_COFR_MapSpawner_MusicVolume 50\nVJ_COFR_MapSpawner_AmbienceVolume 100"})
+            panel:AddControl("Button", {Text = "#vjbase.menu.general.reset.everything", Command = "VJ_CoFR_MapSpawner_Music 1\nVJ_CoFR_MapSpawner_Ambience 1\nVJ_CoFR_MapSpawner_MusicVolume 50\nVJ_CoFR_MapSpawner_AmbienceVolume 100"})
             panel:Help("Client-Side Options:")
-            panel:CheckBox("Enable Music?", "VJ_COFR_MapSpawner_Music")
-            panel:CheckBox("Enable Ambience?", "VJ_COFR_MapSpawner_Ambience")
-            panel:NumSlider("Music Volume", "VJ_COFR_MapSpawner_MusicVolume", 1, 150, 1)
-            panel:NumSlider("Ambience Volume", "VJ_COFR_MapSpawner_AmbienceVolume", 1, 150, 1)
+            panel:CheckBox("Enable Music?", "VJ_CoFR_MapSpawner_Music")
+            panel:CheckBox("Enable Ambience?", "VJ_CoFR_MapSpawner_Ambience")
+            panel:NumSlider("Music Volume", "VJ_CoFR_MapSpawner_MusicVolume", 1, 150, 1)
+            panel:NumSlider("Ambience Volume", "VJ_CoFR_MapSpawner_AmbienceVolume", 1, 150, 1)
             if !game.SinglePlayer() && !LocalPlayer():IsAdmin() then
                 panel:Help("#vjbase.menu.general.admin.not")
                 panel:Help("#vjbase.menu.general.admin.only")
@@ -839,48 +839,48 @@ if CLIENT then
             end
             panel:Help("#vjbase.menu.general.admin.only")
             panel:Help("#vjbase.menu.general.npc.note.future")
-            panel:AddControl("Button", {Text = "#vjbase.menu.general.reset.everything", Command = "VJ_COFR_MapSpawner_Enabled 1\nVJ_COFR_MapSpawner_Boss 0\nVJ_COFR_MapSpawner_CustomCampaign 0\nVJ_COFR_MapSpawner_MaxMon 80\nVJ_COFR_MapSpawner_HordeCount 35\nVJ_COFR_MapSpawner_SpawnMax 2000\nVJ_COFR_MapSpawner_SpawnMin 650\nVJ_COFR_MapSpawner_HordeChance 100\nVJ_COFR_MapSpawner_HordeCooldownMin 120\nVJ_COFR_MapSpawner_HordeCooldownMax 180\nVJ_COFR_MapSpawner_DelayMin 0.85\nVJ_COFR_MapSpawner_DelayMax 3"})
+            panel:AddControl("Button", {Text = "#vjbase.menu.general.reset.everything", Command = "VJ_CoFR_MapSpawner_Enabled 1\nVJ_CoFR_MapSpawner_Boss 0\nVJ_CoFR_MapSpawner_CustomCampaign 0\nVJ_CoFR_MapSpawner_MaxMon 80\nVJ_CoFR_MapSpawner_HordeCount 35\nVJ_CoFR_MapSpawner_SpawnMax 2000\nVJ_CoFR_MapSpawner_SpawnMin 650\nVJ_CoFR_MapSpawner_HordeChance 100\nVJ_CoFR_MapSpawner_HordeCooldownMin 120\nVJ_CoFR_MapSpawner_HordeCooldownMax 180\nVJ_CoFR_MapSpawner_DelayMin 0.85\nVJ_CoFR_MapSpawner_DelayMax 3"})
             panel:Help("Server-Side Options:")
-            panel:CheckBox("Enable Map Spawner Processing?", "VJ_COFR_MapSpawner_Enabled")
-            panel:CheckBox("Enable Bosses?", "VJ_COFR_MapSpawner_Boss")
-            panel:CheckBox("Enable Custom Campaign Monsters?", "VJ_COFR_MapSpawner_CustomCampaign")
-            panel:NumSlider("Max Monsters", "VJ_COFR_MapSpawner_MaxMon", 1, 400, 0)
+            panel:CheckBox("Enable Map Spawner Processing?", "VJ_CoFR_MapSpawner_Enabled")
+            panel:CheckBox("Enable Bosses?", "VJ_CoFR_MapSpawner_Boss")
+            panel:CheckBox("Enable Custom Campaign Monsters?", "VJ_CoFR_MapSpawner_CustomCampaign")
+            panel:NumSlider("Max Monsters", "VJ_CoFR_MapSpawner_MaxMon", 1, 400, 0)
             panel:ControlHelp("Note: The max number will be divided for max horde.")
-            panel:NumSlider("Max Horde", "VJ_COFR_MapSpawner_HordeCount", 0, 400, 0)
+            panel:NumSlider("Max Horde", "VJ_CoFR_MapSpawner_HordeCount", 0, 400, 0)
             panel:ControlHelp("Note: Setting it to 0 disables hordes.")
-            panel:NumSlider("Horde Spawn Chance", "VJ_COFR_MapSpawner_HordeChance", 1, 500, 0)
+            panel:NumSlider("Horde Spawn Chance", "VJ_CoFR_MapSpawner_HordeChance", 1, 500, 0)
             panel:ControlHelp("Ex: 1 = 100%, 100 = 1%.")
-            panel:NumSlider("Min Distance", "VJ_COFR_MapSpawner_SpawnMin", 150, 30000, 0)
-            panel:NumSlider("Max Distance", "VJ_COFR_MapSpawner_SpawnMax", 150, 30000, 0)
-            panel:NumSlider("Min Spawn Time", "VJ_COFR_MapSpawner_DelayMin", 0.1, 15, 1)
-            panel:NumSlider("Max Spawn Time", "VJ_COFR_MapSpawner_DelayMax", 0.1, 15, 1)
-            panel:NumSlider("Min Horde Cooldown", "VJ_COFR_MapSpawner_HordeCooldownMin", 0.1, 800, 1)
-            panel:NumSlider("Max Horde Cooldown", "VJ_COFR_MapSpawner_HordeCooldownMax", 0.1, 800, 1)
+            panel:NumSlider("Min Distance", "VJ_CoFR_MapSpawner_SpawnMin", 150, 30000, 0)
+            panel:NumSlider("Max Distance", "VJ_CoFR_MapSpawner_SpawnMax", 150, 30000, 0)
+            panel:NumSlider("Min Spawn Time", "VJ_CoFR_MapSpawner_DelayMin", 0.1, 15, 1)
+            panel:NumSlider("Max Spawn Time", "VJ_CoFR_MapSpawner_DelayMax", 0.1, 15, 1)
+            panel:NumSlider("Min Horde Cooldown", "VJ_CoFR_MapSpawner_HordeCooldownMin", 0.1, 800, 1)
+            panel:NumSlider("Max Horde Cooldown", "VJ_CoFR_MapSpawner_HordeCooldownMax", 0.1, 800, 1)
         end)
     end)
 end
 
-VJ_COFR_NODEPOS = {}
+VJ_CoFR_NODEPOS = {}
 local table_insert = table.insert
-hook.Add("EntityRemoved", "VJ_COFR_AddNodes", function(ent)
+hook.Add("EntityRemoved", "VJ_CoFR_AddNodes", function(ent)
     if ent:GetClass() == "info_node" then
-        table_insert(VJ_COFR_NODEPOS, ent:GetPos())
+        table_insert(VJ_CoFR_NODEPOS, ent:GetPos())
     end
 end)
 
 if SERVER then
-    util.AddNetworkString("VJ_COFR_Drowned_ScreenEffect")
-    util.AddNetworkString("VJ_COFR_Survive_ScreenEffect")
-    util.AddNetworkString("VJ_COFR_Ghost_ScreenEffect")
-    util.AddNetworkString("VJ_COFR_Addiction_ScreenEffect")
-    util.AddNetworkString("VJ_COFR_ControlSpawnedNPC")
+    util.AddNetworkString("VJ_CoFR_Drowned_ScreenEffect")
+    util.AddNetworkString("VJ_CoFR_Survive_ScreenEffect")
+    util.AddNetworkString("VJ_CoFR_Ghost_ScreenEffect")
+    util.AddNetworkString("VJ_CoFR_Addiction_ScreenEffect")
+    util.AddNetworkString("VJ_CoFR_ControlSpawnedNPC")
 
-    hook.Add("PlayerSpawnedNPC", "VJ_COFR_ControlSpawnedNPC", function(ply, npc)
+    hook.Add("PlayerSpawnedNPC", "VJ_CoFR_ControlSpawnedNPC", function(ply, npc)
         timer.Simple(0.01, function()
             if IsValid(npc) && IsValid(ply) then
-                if ply.VJ_COFR_SpawnedNPCClass then
-                    if IsValid(npc) && npc:GetClass() == ply.VJ_COFR_SpawnedNPCClass then
-                        ply.VJ_COFR_SpawnedNPCClass = nil
+                if ply.VJ_CoFR_SpawnedNPCClass then
+                    if IsValid(npc) && npc:GetClass() == ply.VJ_CoFR_SpawnedNPCClass then
+                        ply.VJ_CoFR_SpawnedNPCClass = nil
                         local controllerOBJ = ents.Create("obj_vj_controller")
                         controllerOBJ:SetPlayer(ply)
                         controllerOBJ:SetControlledNPC(npc)
@@ -891,85 +891,85 @@ if SERVER then
             end
         end)
     end)
-    net.Receive("VJ_COFR_ControlSpawnedNPC", function(len, ply)
+    net.Receive("VJ_CoFR_ControlSpawnedNPC", function(len, ply)
         local npcClass = net.ReadString()
         local ply = net.ReadEntity()
-        ply.VJ_COFR_SpawnedNPCClass = npcClass
+        ply.VJ_CoFR_SpawnedNPCClass = npcClass
         //print(ply,"Added NPC class", npcClass)
     end)
 end
 
 if CLIENT then
-    net.Receive("VJ_COFR_Drowned_ScreenEffect", function()
+    net.Receive("VJ_CoFR_Drowned_ScreenEffect", function()
         local ply = net.ReadEntity()
-        local hookName = "VJ_COFR_Drowned_ScreenEffect" .. ply:EntIndex()
+        local hookName = "VJ_CoFR_Drowned_ScreenEffect" .. ply:EntIndex()
         local colorRed = Color(127, 0, 0, 155)
 
-        ply.VJ_COFR_Drowned_ScreenEffect_Time = CurTime() + 0.1
+        ply.VJ_CoFR_Drowned_ScreenEffect_Time = CurTime() + 0.1
 
         hook.Add("RenderScreenspaceEffects", hookName, function()
-            if !IsValid(ply) or IsValid(ply) && (CurTime() > ply.VJ_COFR_Drowned_ScreenEffect_Time) then
+            if !IsValid(ply) or IsValid(ply) && (CurTime() > ply.VJ_CoFR_Drowned_ScreenEffect_Time) then
                 hook.Remove("RenderScreenspaceEffects", hookName)
                 return
             end
             ply:ScreenFade(SCREENFADE.IN, colorRed, 0.1, 0)
         end)
     end)
-    net.Receive("VJ_COFR_Survive_ScreenEffect", function()
+    net.Receive("VJ_CoFR_Survive_ScreenEffect", function()
         local ply = net.ReadEntity()
-        local hookName = "VJ_COFR_Survive_ScreenEffect" .. ply:EntIndex()
+        local hookName = "VJ_CoFR_Survive_ScreenEffect" .. ply:EntIndex()
         local colorWhite = Color(200, 200, 200, 100)
 
-        ply.VJ_COFR_Drowned_ScreenEffect_Time = CurTime() + 0.1
+        ply.VJ_CoFR_Drowned_ScreenEffect_Time = CurTime() + 0.1
 
         hook.Add("RenderScreenspaceEffects", hookName, function()
-            if !IsValid(ply) or IsValid(ply) && (CurTime() > ply.VJ_COFR_Drowned_ScreenEffect_Time) then
+            if !IsValid(ply) or IsValid(ply) && (CurTime() > ply.VJ_CoFR_Drowned_ScreenEffect_Time) then
                 hook.Remove("RenderScreenspaceEffects", hookName)
                 return
             end
             ply:ScreenFade(SCREENFADE.IN, colorWhite, 0.1, 0)
         end)
     end)
-    net.Receive("VJ_COFR_Ghost_ScreenEffect", function()
+    net.Receive("VJ_CoFR_Ghost_ScreenEffect", function()
         local ply = net.ReadEntity()
-        local hookName = "VJ_COFR_Ghost_ScreenEffect" .. ply:EntIndex()
+        local hookName = "VJ_CoFR_Ghost_ScreenEffect" .. ply:EntIndex()
         local colorRed = Color(255, 0, 0, 155)
 
-        ply.VJ_COFR_Ghost_ScreenEffect_Time = CurTime() + 0.1
+        ply.VJ_CoFR_Ghost_ScreenEffect_Time = CurTime() + 0.1
 
         hook.Add("RenderScreenspaceEffects", hookName, function()
-            if !IsValid(ply) or IsValid(ply) && (CurTime() > ply.VJ_COFR_Ghost_ScreenEffect_Time) then
+            if !IsValid(ply) or IsValid(ply) && (CurTime() > ply.VJ_CoFR_Ghost_ScreenEffect_Time) then
                 hook.Remove("RenderScreenspaceEffects", hookName)
                 return
             end
             ply:ScreenFade(SCREENFADE.IN, colorRed, 12, 0)
         end)
     end)
-    net.Receive("VJ_COFR_Addiction_ScreenEffect", function()
+    net.Receive("VJ_CoFR_Addiction_ScreenEffect", function()
         local ply = net.ReadEntity()
-        local hookName = "VJ_COFR_Addiction_ScreenEffect" .. ply:EntIndex()
+        local hookName = "VJ_CoFR_Addiction_ScreenEffect" .. ply:EntIndex()
         local colorRed = Color(127, 0, 0, 155)
 
-        ply.VJ_COFR_Stranger_ScreenEffect_Time = CurTime() + 0.1
+        ply.VJ_CoFR_Stranger_ScreenEffect_Time = CurTime() + 0.1
 
         hook.Add("RenderScreenspaceEffects", hookName, function()
-            if !IsValid(ply) or IsValid(ply) && (CurTime() > ply.VJ_COFR_Stranger_ScreenEffect_Time) then
+            if !IsValid(ply) or IsValid(ply) && (CurTime() > ply.VJ_CoFR_Stranger_ScreenEffect_Time) then
                 hook.Remove("RenderScreenspaceEffects", hookName)
                 return
             end
             ply:ScreenFade(SCREENFADE.IN, colorRed, 0.25, 0)
         end)
     end)
-    hook.Add("SpawnmenuIconMenuOpen", "VJ_COFR_SpawnIconOptions", function(menu, icon, contentType)
+    hook.Add("SpawnmenuIconMenuOpen", "VJ_CoFR_SpawnIconOptions", function(menu, icon, contentType)
         if contentType == "npc" then
             local npcName = icon:GetSpawnName()
             local NPCinfo = scripted_ents.Get(npcName)
-            if NPCinfo && (NPCinfo.IsVJBaseSNPC && NPCinfo.VJ_COFR_NPC) then
+            if NPCinfo && (NPCinfo.IsVJBaseSNPC && NPCinfo.VJ_CoFR_NPC) then
                 menu:AddSpacer()
                 menu:AddOption("Spawn as NPC", function()
                     icon:DoClick()
                     local ply = LocalPlayer()
-                    net.Start("VJ_COFR_ControlSpawnedNPC")
+                    net.Start("VJ_CoFR_ControlSpawnedNPC")
                         net.WriteString(npcName)
                         net.WriteEntity(ply)
                     net.SendToServer()
@@ -985,7 +985,7 @@ local excludedMats = {
     [MAT_BLOODYFLESH] = true,
     [MAT_FLESH] = true
 }
-function VJ.COFR_Effect_Impact(tr)
+function VJ.CoFR_Effect_Impact(tr)
     if excludedMats[tr.MatType] then return end
     local effectData = EffectData()
     effectData:SetEntity(tr.Entity)
@@ -996,14 +996,14 @@ function VJ.COFR_Effect_Impact(tr)
     effectData:SetSurfaceProp(tr.SurfaceProps)
     effectData:SetFlags(1)
     util.Effect("Impact_GMOD", effectData)
-    util.Decal("VJ_COFR_Impact", tr.HitPos + tr.HitNormal, tr.HitPos - tr.HitNormal)
+    util.Decal("VJ_CoFR_Impact", tr.HitPos + tr.HitNormal, tr.HitPos - tr.HitNormal)
     return true
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
-function VJ_COFR_DeathCode(ent)
+function VJ_CoFR_DeathCode(ent)
     ent.HasBloodPool = false
     ent:AddFlags(FL_NOTARGET) -- So normal NPCs can stop shooting at the corpse
-    if GetConVar("VJ_COFR_DropAmmo"):GetInt() == 0 or !file.Exists("lua/weapons/weapon_cof_glock.lua", "GAME") then return end
+    if GetConVar("VJ_CoFR_DropAmmo"):GetInt() == 0 or !file.Exists("lua/weapons/weapon_cof_glock.lua", "GAME") then return end
     ent.DropCoFAmmo = {"weapon_cof_syringe", "ent_cof_glock_ammo", "ent_cof_g43_ammo", "ent_cof_m16_ammo", "ent_cof_p345_ammo", "ent_cof_revolver_ammo", "ent_cof_rifle_ammo", "ent_cof_shotgun_ammo", "ent_cof_tmp_ammo", "ent_cof_vp70_ammo"}
     local pickedAmmoType = VJ.PICK(ent.DropCoFAmmo)
     if pickedAmmoType != false then
@@ -1020,9 +1020,9 @@ function VJ_COFR_DeathCode(ent)
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
-function VJ_COFR_StaticCorpseCheck(ent)
+function VJ_CoFR_StaticCorpseCheck(ent)
     -- Failsafe if ai_disabled is set to 1, so make corpse despawn instead
-    local hookAICheck = "VJ_COFR_AICheck" .. ent:EntIndex()
+    local hookAICheck = "VJ_CoFR_AICheck" .. ent:EntIndex()
     hook.Add("Think", hookAICheck, function()
         if !VJ_CVAR_AI_ENABLED then
             ent.HasDeathCorpse = false
@@ -1033,9 +1033,9 @@ function VJ_COFR_StaticCorpseCheck(ent)
     end)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
-function VJ_COFR_ApplyCorpse(ent, corpse)
+function VJ_CoFR_ApplyCorpse(ent, corpse)
     if !VJ_CVAR_AI_ENABLED then corpse:Remove() return end
-    corpse.VJ_COFR_Corpse = true
+    corpse.VJ_CoFR_Corpse = true
     //corpse.PhysgunDisabled = true
     corpse:ResetSequence(ent:GetSequence())
     corpse:SetCycle(1)

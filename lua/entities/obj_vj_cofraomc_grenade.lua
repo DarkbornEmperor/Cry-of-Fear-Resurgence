@@ -19,7 +19,7 @@ end
 if !SERVER then return end
 
 ENT.Model = "models/vj_cofr/aom/weapons/classic/w_grenade.mdl"
-ENT.CollisionDecal = "VJ_COFR_Scorch"
+ENT.CollisionDecal = "VJ_CoFR_Scorch"
 ENT.SoundTbl_OnCollide = {
     "vj_cofr/aom/weapons/grenade/grenade_hit1.wav",
     "vj_cofr/aom/weapons/grenade/grenade_hit2.wav",

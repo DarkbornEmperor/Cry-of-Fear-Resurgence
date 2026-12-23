@@ -13,7 +13,7 @@ ENT.Aerial_FlyingSpeed_Alerted = 300
 ENT.VJ_NPC_Class = {"CLASS_CRY_OF_FEAR"}
 ENT.BloodColor = VJ.BLOOD_COLOR_RED
 ENT.BloodParticle = "vj_cofr_blood_red"
-ENT.BloodDecal = "VJ_COFR_Blood_Red"
+ENT.BloodDecal = "VJ_CoFR_Blood_Red"
 //ENT.CanTurnWhileMoving = false
 ENT.ConstantlyFaceEnemy = true
 ENT.HasMeleeAttack = false
@@ -64,14 +64,14 @@ local attDef = {"vjseq_attack1", "vjseq_attack2"}
 local math_random = math.random
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:PreInit()
-    if GetConVar("VJ_COFR_CoFvsAoM"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_CoFvsAoM"):GetInt() == 1 then
         self.VJ_NPC_Class = {"CLASS_AFRAID_OF_MONSTERS"}
     end
-    if GetConVar("VJ_COFR_Difficulty"):GetInt() == 1 then // Easy
+    if GetConVar("VJ_CoFR_Difficulty"):GetInt() == 1 then // Easy
         self.StartHealth = 80
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 2 then // Medium
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 2 then // Medium
         self.StartHealth = 110
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 3 or GetConVar("VJ_COFR_Difficulty"):GetInt() == 4 then // Difficult & Nightmare
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 3 or GetConVar("VJ_CoFR_Difficulty"):GetInt() == 4 then // Difficult & Nightmare
         self.StartHealth = 170
     end
 end
@@ -288,12 +288,12 @@ end
 function ENT:OnDeath(dmginfo, hitgroup, status)
     if status == "Init" then
         self:DoChangeMovementType(VJ_MOVETYPE_GROUND)
-        VJ_COFR_DeathCode(self)
-        VJ_COFR_StaticCorpseCheck(self)
+        VJ_CoFR_DeathCode(self)
+        VJ_CoFR_StaticCorpseCheck(self)
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)
     if self.Screamer_Type == 0 then corpse:DrawShadow(false) end
-    VJ_COFR_ApplyCorpse(self, corpse)
+    VJ_CoFR_ApplyCorpse(self, corpse)
 end

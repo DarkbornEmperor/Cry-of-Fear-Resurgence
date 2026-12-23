@@ -15,7 +15,7 @@ ENT.CanTurnWhileMoving = false
 ENT.CanTurnWhileStationary = false
 ENT.BloodColor = VJ.BLOOD_COLOR_RED
 ENT.BloodParticle = "vj_cofr_blood_red"
-ENT.BloodDecal = "VJ_COFR_Blood_Red"
+ENT.BloodDecal = "VJ_CoFR_Blood_Red"
 ENT.SightAngle = 360
 ENT.HasMeleeAttack = false
 ENT.AnimTbl_MeleeAttack = "vjseq_attack"
@@ -139,12 +139,12 @@ function ENT:OnDeath(dmginfo, hitgroup, status)
         end
         self:DrawShadow(false)
         self:DoChangeMovementType(VJ_MOVETYPE_GROUND)
-        VJ_COFR_DeathCode(self)
-        VJ_COFR_StaticCorpseCheck(self)
+        VJ_CoFR_DeathCode(self)
+        VJ_CoFR_StaticCorpseCheck(self)
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)
     corpse:DrawShadow(false)
-    VJ_COFR_ApplyCorpse(self, corpse)
+    VJ_CoFR_ApplyCorpse(self, corpse)
 end

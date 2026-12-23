@@ -28,7 +28,7 @@ SWEP.Primary.ClipSize = 20
 SWEP.Primary.Ammo = "SMG1"
 SWEP.Primary.Sound = "VJ.CoFRCC_AK47.Single"
 SWEP.PrimaryEffects_ShellType = "RifleShellEject"
-SWEP.Primary.TracerType = "VJ_COFR_Tracer"
+SWEP.Primary.TracerType = "VJ_CoFR_Tracer"
 SWEP.PrimaryEffects_MuzzleFlash = false
 
 local math_random = math.random
@@ -59,7 +59,7 @@ function SWEP:PrimaryAttackEffects(owner)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function SWEP:DoImpactEffect(tr, damageType)
-    return VJ.COFR_Effect_Impact(tr)
+    return VJ.CoFR_Effect_Impact(tr)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function SWEP:OnPrimaryAttack(status, statusData)

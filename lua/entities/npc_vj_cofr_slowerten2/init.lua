@@ -34,5 +34,5 @@ function ENT:Slower_Init()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)
-    VJ_COFR_ApplyCorpse(self, corpse)
+    VJ_CoFR_ApplyCorpse(self, corpse)
 end

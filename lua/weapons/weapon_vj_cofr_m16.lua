@@ -28,7 +28,7 @@ SWEP.Primary.ClipSize = 20
 SWEP.Primary.Ammo = "SMG1"
 SWEP.Primary.Sound = "VJ.CoFR_M16.Single"
 SWEP.PrimaryEffects_ShellType = "RifleShellEject"
-SWEP.Primary.TracerType = "VJ_COFR_Tracer"
+SWEP.Primary.TracerType = "VJ_CoFR_Tracer"
 SWEP.PrimaryEffects_MuzzleFlash = false
 
 local math_random = math.random
@@ -38,7 +38,7 @@ SWEP.DryFireSound =
     "vj_cofr/cof/weapons/weapon_fire_empty.wav"
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function SWEP:Init()
-    if GetConVar("VJ_COFR_OldWepSounds"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_OldWepSounds"):GetInt() == 1 then
         self.Primary.Sound = "VJ.CoFR_M16_Old.Single"
     end
     self:SetModelScale(0.85)
@@ -56,7 +56,7 @@ function SWEP:Init()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function SWEP:DoImpactEffect(tr, damageType)
-    return VJ.COFR_Effect_Impact(tr)
+    return VJ.CoFR_Effect_Impact(tr)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function SWEP:PrimaryAttackEffects(owner)

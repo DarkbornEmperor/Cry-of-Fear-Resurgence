@@ -17,7 +17,7 @@ ENT.VJ_NPC_Class = {"CLASS_PLAYER_ALLY"}
 ENT.AlliedWithPlayerAllies = true
 ENT.BloodColor = VJ.BLOOD_COLOR_RED
 ENT.BloodParticle = "vj_cofr_blood_red"
-ENT.BloodDecal = "VJ_COFR_Blood_Red"
+ENT.BloodDecal = "VJ_CoFR_Blood_Red"
 ENT.PoseParameterLooking_InvertPitch = true
 ENT.HasMeleeAttack = true
 ENT.AnimTbl_MeleeAttack = "vjges_shoot_crowbar"
@@ -191,7 +191,7 @@ ENT.WeaponsList_AoMC_Cont = {
         "weapon_vj_cofraomc_shotgun"
     },
 }
-VJ_COFR_MELEEWEAPONS_COF = {
+VJ_CoFR_MELEEWEAPONS_COF = {
     "weapon_vj_cofr_switchblade",
     "weapon_vj_cofr_nightstick",
     "weapon_vj_cofr_sledgehammer",
@@ -201,14 +201,14 @@ VJ_COFR_MELEEWEAPONS_COF = {
     "weapon_vj_cofrcc_shovel",
     "weapon_vj_cofrcc_stone"
 }
-VJ_COFR_MELEEWEAPONS_AOMDC = {
+VJ_CoFR_MELEEWEAPONS_AOMDC = {
     "weapon_vj_cofraom_knife",
     "weapon_vj_cofraom_hammer",
     //"weapon_vj_cofraomda_hammer",
     "weapon_vj_cofraom_axe",
     "weapon_vj_cofraom_spear"
 }
-VJ_COFR_MELEEWEAPONS_AOMC =
+VJ_CoFR_MELEEWEAPONS_AOMC =
     "weapon_vj_cofraomc_knife"
 
 local CurTime = CurTime
@@ -220,26 +220,26 @@ local math_clamp = math.Clamp
 function ENT:PreInit()
     if self.SetStats then self:SetStats() end
     if self.Human_Type == 0 then
-        self.WeaponInventory_MeleeList = VJ.PICK({VJ_COFR_MELEEWEAPONS_AOMDC})
+        self.WeaponInventory_MeleeList = VJ.PICK({VJ_CoFR_MELEEWEAPONS_AOMDC})
     elseif self.Human_Type == 1 then
-        self.WeaponInventory_MeleeList = VJ.PICK({VJ_COFR_MELEEWEAPONS_COF})
+        self.WeaponInventory_MeleeList = VJ.PICK({VJ_CoFR_MELEEWEAPONS_COF})
     elseif self.Human_Type == 2 then
-        self.WeaponInventory_MeleeList = VJ.PICK({VJ_COFR_MELEEWEAPONS_COF})
+        self.WeaponInventory_MeleeList = VJ.PICK({VJ_CoFR_MELEEWEAPONS_COF})
     elseif self.Human_Type == 3 then
-        self.WeaponInventory_MeleeList = VJ.PICK({VJ_COFR_MELEEWEAPONS_AOMC})
+        self.WeaponInventory_MeleeList = VJ.PICK({VJ_CoFR_MELEEWEAPONS_AOMC})
     elseif self.Human_Type == 4 then
-        self.WeaponInventory_MeleeList = VJ.PICK({VJ_COFR_MELEEWEAPONS_COF})
+        self.WeaponInventory_MeleeList = VJ.PICK({VJ_CoFR_MELEEWEAPONS_COF})
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:SetStats()
-    if GetConVar("VJ_COFR_Difficulty"):GetInt() == 1 then // Easy
+    if GetConVar("VJ_CoFR_Difficulty"):GetInt() == 1 then // Easy
         self.Medic_HealAmount = 40
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 2 then // Medium
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 2 then // Medium
         self.Medic_HealAmount = 30
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 3 then // Difficult
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 3 then // Difficult
         self.Medic_HealAmount = 20
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 4 then // Nightmare
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 4 then // Nightmare
         self.Medic_HealAmount = 15
     end
 end
@@ -247,8 +247,8 @@ end
 function ENT:David_Init()
     self.Human_WeaponList = self.WeaponsList_AoMDC
     if !self.Weapon_Disabled then
-        if GetConVar("VJ_COFR_Human_MeleeWep"):GetInt() == 1 && math_random(1,2) == 1 then
-            self:Give(VJ.PICK(VJ_COFR_MELEEWEAPONS_AOMDC))
+        if GetConVar("VJ_CoFR_Human_MeleeWep"):GetInt() == 1 && math_random(1,2) == 1 then
+            self:Give(VJ.PICK(VJ_CoFR_MELEEWEAPONS_AOMDC))
             self.WeaponInventory_MeleeList = false
         else
             self:Give(VJ.PICK(self.WeaponsList_AoMDC_Cont["ContWeapons"]))
@@ -277,8 +277,8 @@ end
 function ENT:Simon_Init()
     self.Human_WeaponList = self.WeaponsList_CoF
     if !self.Weapon_Disabled then
-        if GetConVar("VJ_COFR_Human_MeleeWep"):GetInt() == 1 && math_random(1,2) == 1 then
-            self:Give(VJ.PICK(VJ_COFR_MELEEWEAPONS_COF))
+        if GetConVar("VJ_CoFR_Human_MeleeWep"):GetInt() == 1 && math_random(1,2) == 1 then
+            self:Give(VJ.PICK(VJ_CoFR_MELEEWEAPONS_COF))
             self.WeaponInventory_MeleeList = false
         else
             self:Give(VJ.PICK(self.WeaponsList_CoF_Cont["ContWeapons"]))
@@ -348,7 +348,7 @@ function ENT:Simon_Init()
         "vj_cofr/cof/simon/death6.wav",
         "vj_cofr/cof/simon/death7.wav"
     }
-    if GetConVar("VJ_COFR_Simon_Costumes"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_Simon_Costumes"):GetInt() == 1 then
         self:SetSkin(math_random(0,13))
     end
     local myMDL = self:GetModel()
@@ -360,8 +360,8 @@ end
 function ENT:Police_Init()
     self.Human_WeaponList = self.WeaponsList_CoF
     if !self.Weapon_Disabled then
-        if GetConVar("VJ_COFR_Human_MeleeWep"):GetInt() == 1 && math_random(1,2) == 1 then
-            self:Give(VJ.PICK(VJ_COFR_MELEEWEAPONS_COF))
+        if GetConVar("VJ_CoFR_Human_MeleeWep"):GetInt() == 1 && math_random(1,2) == 1 then
+            self:Give(VJ.PICK(VJ_CoFR_MELEEWEAPONS_COF))
             self.WeaponInventory_MeleeList = false
         else
             self:Give(VJ.PICK(self.WeaponsList_CoF_Cont["ContWeapons"]))
@@ -438,8 +438,8 @@ end
 function ENT:DavidClassic_Init()
     self.Human_WeaponList = self.WeaponsList_AoMC
     if !self.Weapon_Disabled then
-        if GetConVar("VJ_COFR_Human_MeleeWep"):GetInt() == 1 && math_random(1,2) == 1 then
-            self:Give(VJ.PICK(VJ_COFR_MELEEWEAPONS_AOMC))
+        if GetConVar("VJ_CoFR_Human_MeleeWep"):GetInt() == 1 && math_random(1,2) == 1 then
+            self:Give(VJ.PICK(VJ_CoFR_MELEEWEAPONS_AOMC))
             self.WeaponInventory_MeleeList = false
         else
             self:Give(VJ.PICK(self.WeaponsList_AoMC_Cont["ContWeapons"]))
@@ -471,8 +471,8 @@ end
 function ENT:Doctor_Init()
     self.Human_WeaponList = self.WeaponsList_CoF
     if !self.Weapon_Disabled then
-        if GetConVar("VJ_COFR_Human_MeleeWep"):GetInt() == 1 && math_random(1,2) == 1 then
-            self:Give(VJ.PICK(VJ_COFR_MELEEWEAPONS_COF))
+        if GetConVar("VJ_CoFR_Human_MeleeWep"):GetInt() == 1 && math_random(1,2) == 1 then
+            self:Give(VJ.PICK(VJ_CoFR_MELEEWEAPONS_COF))
             self.WeaponInventory_MeleeList = false
         else
             self:Give(VJ.PICK(self.WeaponsList_CoF_Cont["ContWeapons"]))
@@ -508,10 +508,10 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:Init()
     if math_random(1,5) == 1 then self.IsMedic = true self.Human_CanHeal = true end
-    if GetConVar("VJ_COFR_Human_ReloadCover"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_Human_ReloadCover"):GetInt() == 1 then
         self.Weapon_FindCoverOnReload = true
     end
-    if GetConVar("VJ_COFR_Human_Regen"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_Human_Regen"):GetInt() == 1 then
         self.HealthRegenParams.Enabled = true
     end
     local myMDL = self:GetModel()
@@ -542,7 +542,7 @@ function ENT:Init()
     self:FlashlightSetup()
     self:SetSurroundingBounds(Vector(60, 60, 90), Vector(-60, -60, 0))
 
-    if GetConVar("VJ_COFR_Human_WepSwitch"):GetInt() == 0 or !self.WeaponInventory_MeleeList then return end
+    if GetConVar("VJ_CoFR_Human_WepSwitch"):GetInt() == 0 or !self.WeaponInventory_MeleeList then return end
     for _, category in pairs(self.Human_WeaponList) do
         for _, wep in pairs(category) do
             self:Give(wep)
@@ -579,7 +579,7 @@ function ENT:OnInput(key, activator, caller, data)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:Controller_Initialize(ply, controlEnt)
-    if GetConVar("VJ_COFR_Human_WepSwitch"):GetInt() == 1 then ply:ChatPrint("WALK: Switch weapon") end
+    if GetConVar("VJ_CoFR_Human_WepSwitch"):GetInt() == 1 then ply:ChatPrint("WALK: Switch weapon") end
     if self.Human_CanHeal then ply:ChatPrint("USE: Heal") end
     //ply:ChatPrint("DUCK: Crouch")
     local npc = self
@@ -620,7 +620,7 @@ function ENT:TranslateActivity(act)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnThink()
-    if GetConVar("VJ_COFR_Human_WepSwitch"):GetInt() == 0 then return end
+    if GetConVar("VJ_CoFR_Human_WepSwitch"):GetInt() == 0 then return end
     if self.VJ_Controlled then
         local curTime = CurTime()
         local cont = self.VJ_Controller:GetPlayer()
@@ -668,7 +668,7 @@ function ENT:OnThinkActive()
             self.Human_NextLowHPSoundT = curTime + math_random(10,20)
         end
     end
-    if GetConVar("VJ_COFR_Human_WepSwitch"):GetInt() == 0 or !self.WeaponInventory_MeleeList or self.Weapon_Disabled or !IsValid(self:GetActiveWeapon()) then return end
+    if GetConVar("VJ_CoFR_Human_WepSwitch"):GetInt() == 0 or !self.WeaponInventory_MeleeList or self.Weapon_Disabled or !IsValid(self:GetActiveWeapon()) then return end
     local eneData = self.EnemyData
     local ene = eneData.Target
     local dist = eneData.DistanceNearest
@@ -791,7 +791,7 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnWeaponReload()
     local ene = self.EnemyData.Target
-    if self.IsGuard or self.VJ_Controlled or !IsValid(ene) or self.Weapon_FindCoverOnReload or GetConVar("VJ_COFR_Human_ReloadRun"):GetInt() == 0 or self:DoCoverTrace(self:GetPos() + self:OBBCenter(), ene:EyePos(), false, {SetLastHiddenTime = true }) then return end
+    if self.IsGuard or self.VJ_Controlled or !IsValid(ene) or self.Weapon_FindCoverOnReload or GetConVar("VJ_CoFR_Human_ReloadRun"):GetInt() == 0 or self:DoCoverTrace(self:GetPos() + self:OBBCenter(), ene:EyePos(), false, {SetLastHiddenTime = true }) then return end
     timer.Simple(0, function()
         if IsValid(self) then
             local moveCheck = VJ.PICK(VJ.TraceDirections(self, "Quick", math_random(150,400), true, false, 8, true))
@@ -976,8 +976,8 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnDeath(dmginfo, hitgroup, status)
     if status == "Init" then
-        VJ_COFR_DeathCode(self)
-        VJ_COFR_StaticCorpseCheck(self)
+        VJ_CoFR_DeathCode(self)
+        VJ_CoFR_StaticCorpseCheck(self)
     elseif status == "DeathAnim" then
         if hitgroup == HITGROUP_HEAD then
             self.AnimTbl_Death = ACT_DIE_HEADSHOT
@@ -995,7 +995,7 @@ function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)
         if self.Human_Type == 2 then corpse:SetBodygroup(0,0) end
         corpse:SetSkin(0)
     end
-    VJ_COFR_ApplyCorpse(self, corpse)
+    VJ_CoFR_ApplyCorpse(self, corpse)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnDeathWeaponDrop(dmginfo, hitgroup, wepEnt)

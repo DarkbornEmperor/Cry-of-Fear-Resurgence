@@ -11,7 +11,7 @@ ENT.VJ_NPC_Class = {"CLASS_CRY_OF_FEAR"}
 ENT.CanTurnWhileMoving = false
 ENT.BloodColor = VJ.BLOOD_COLOR_RED
 ENT.BloodParticle = "vj_cofr_blood_red"
-ENT.BloodDecal = "VJ_COFR_Blood_Red"
+ENT.BloodDecal = "VJ_CoFR_Blood_Red"
 ENT.HasMeleeAttack = false
 ENT.HasRangeAttack = true
 ENT.AnimTbl_RangeAttack = false
@@ -54,25 +54,25 @@ ENT.SoundTbl_Stranger_HeartBeat =
 -- Custom
 ENT.Stranger_StartedScreen = false
 
-util.AddNetworkString("VJ_COFR_Stranger_Damage")
+util.AddNetworkString("VJ_CoFR_Stranger_Damage")
 
-local nwName = "VJ_COFR_Stranger_Controller"
+local nwName = "VJ_CoFR_Stranger_Controller"
 util.AddNetworkString(nwName)
 
 local math_random = math.random
 local math_rand = math.Rand
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:PreInit()
-    if GetConVar("VJ_COFR_Difficulty"):GetInt() == 1 then // Easy
+    if GetConVar("VJ_CoFR_Difficulty"):GetInt() == 1 then // Easy
         self.StartHealth = 50
         self.StrangerDamage = 1
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 2 then // Medium
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 2 then // Medium
         self.StartHealth = 70
         self.StrangerDamage = 2
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 3 then // Difficult
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 3 then // Difficult
         self.StartHealth = 90
         self.StrangerDamage = 5
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 4 then // Nightmare
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 4 then // Nightmare
         self.StartHealth = 150
         self.StrangerDamage = 10
     end
@@ -138,7 +138,7 @@ function ENT:Controller_Initialize(ply, controlEnt)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:Stranger_Damage()
-    net.Start("VJ_COFR_Stranger_Damage")
+    net.Start("VJ_CoFR_Stranger_Damage")
         net.WriteEntity(self)
         net.WriteEntity(self.EnemyData.Target)
     net.Broadcast()
@@ -151,7 +151,7 @@ function ENT:OnThinkActive()
     local ene = eneData.Target
     if IsValid(ene) && ene:IsPlayer() then
         if eneData.Distance < 500 && eneData.Visible then
-            net.Start("VJ_COFR_StrangerScreen")
+            net.Start("VJ_CoFR_StrangerScreen")
                 net.WriteEntity(ene)
             net.Send(ene)
             if !self.Stranger_StartedScreen then
@@ -188,8 +188,8 @@ function ENT:OnDeath(dmginfo, hitgroup, status)
     local eneData = self.EnemyData
     local ene = eneData.Target
     if status == "Init" then
-        VJ_COFR_DeathCode(self)
-        VJ_COFR_StaticCorpseCheck(self)
+        VJ_CoFR_DeathCode(self)
+        VJ_CoFR_StaticCorpseCheck(self)
     elseif status == "DeathAnim" then
         self.DeathAnimationTime = math_rand(0.75,1.25)
     end

@@ -29,16 +29,16 @@ ENT.SoundTbl_FootStep = {
 }
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:PreInit()
-    if GetConVar("VJ_COFR_Difficulty"):GetInt() == 1 then // Easy
+    if GetConVar("VJ_CoFR_Difficulty"):GetInt() == 1 then // Easy
         self.StartHealth = 20
         self.MeleeAttackDamage = 2
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 2 then // Medium
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 2 then // Medium
         self.StartHealth = 30
         self.MeleeAttackDamage = 4
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 3 then // Difficult
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 3 then // Difficult
         self.StartHealth = 50
         self.MeleeAttackDamage = 8
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 4 then // Nightmare
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 4 then // Nightmare
         self.StartHealth = 80
         self.MeleeAttackDamage = 24
     end

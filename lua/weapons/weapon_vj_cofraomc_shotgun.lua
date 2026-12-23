@@ -31,7 +31,7 @@ SWEP.Primary.ClipSize = 8
 SWEP.Primary.Ammo = "Buckshot"
 SWEP.Primary.Sound = "VJ.CoFRAoM_Shotgun_Classic.Single"
 SWEP.PrimaryEffects_ShellType = "ShotgunShellEject"
-SWEP.Primary.TracerType = "VJ_COFR_Tracer"
+SWEP.Primary.TracerType = "VJ_CoFR_Tracer"
 SWEP.PrimaryEffects_MuzzleFlash = false
 
 local math_random = math.random
@@ -45,7 +45,7 @@ function SWEP:Init()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function SWEP:DoImpactEffect(tr, damageType)
-    return VJ.COFR_Effect_Impact(tr)
+    return VJ.CoFR_Effect_Impact(tr)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function SWEP:PrimaryAttackEffects(owner)

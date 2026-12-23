@@ -26,7 +26,7 @@ ENT.DoesRadiusDamage = true
 ENT.RadiusDamageRadius = 70
 ENT.RadiusDamageUseRealisticRadius = true
 ENT.RadiusDamageType = DMG_ACID
-ENT.CollisionDecal = "VJ_COFR_Spit"
+ENT.CollisionDecal = "VJ_CoFR_Spit"
 ENT.SoundTbl_Idle = {
     "vj_cofr/aom/spitter/bc_acid1.wav",
     "vj_cofr/aom/spitter/bc_acid2.wav"
@@ -40,11 +40,11 @@ ENT.SoundTbl_OnCollide = {
 local math_rand = math.Rand
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:PreInit()
-    if GetConVar("VJ_COFR_Difficulty"):GetInt() == 1 then // Easy
+    if GetConVar("VJ_CoFR_Difficulty"):GetInt() == 1 then // Easy
         self.RadiusDamage = 5
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 2 then // Medium
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 2 then // Medium
         self.RadiusDamage = 8
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 3 or GetConVar("VJ_COFR_Difficulty"):GetInt() == 4 then // Difficult & Nightmare
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 3 or GetConVar("VJ_CoFR_Difficulty"):GetInt() == 4 then // Difficult & Nightmare
         self.RadiusDamage = 15
     end
 end

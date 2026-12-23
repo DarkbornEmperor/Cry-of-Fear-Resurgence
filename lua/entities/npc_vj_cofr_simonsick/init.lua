@@ -13,7 +13,7 @@ ENT.VJ_ID_Boss = true
 ENT.CanTurnWhileMoving = false
 ENT.BloodColor = VJ.BLOOD_COLOR_RED
 ENT.BloodParticle = "vj_cofr_blood_red"
-ENT.BloodDecal = "VJ_COFR_Blood_Red"
+ENT.BloodDecal = "VJ_CoFR_Blood_Red"
 ENT.MovementType = VJ_MOVETYPE_STATIONARY
 ENT.HasMeleeAttack = false
 ENT.AnimTbl_RangeAttack = {"vjseq_bossmove1", "vjseq_bossmove2"}
@@ -66,7 +66,7 @@ local math_random = math.random
 local math_rand = math.Rand
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:PreInit()
-    if GetConVar("VJ_COFR_Boss_Music"):GetInt() == 0 then
+    if GetConVar("VJ_CoFR_Boss_Music"):GetInt() == 0 then
         self.HasSoundTrack = false
     end
 end
@@ -78,11 +78,11 @@ function ENT:Init()
     self:SetPhysicsDamageScale(0.01)
     self:SetSurroundingBounds(Vector(60, 60, 90), Vector(-60, -60, 0))
 
-    if GetConVar("vj_npc_snd_track"):GetInt() == 0 or GetConVar("VJ_COFR_Boss_Music"):GetInt() == 0 then return end
+    if GetConVar("vj_npc_snd_track"):GetInt() == 0 or GetConVar("VJ_CoFR_Boss_Music"):GetInt() == 0 then return end
     self.SickSimon_Intro = VJ.CreateSound(self, "vj_cofr/cof/sicksimon/bossstart.mp3", 100, 100)
     timer.Create("VJ_SickSimon_Intro" .. self:EntIndex(), 15, 1, function()
         if IsValid(self) then
-            if GetConVar("vj_npc_snd_track"):GetInt() == 1 && GetConVar("VJ_COFR_Boss_Music"):GetInt() == 1 then self.HasSoundTrack = true self:StartSoundTrack() end
+            if GetConVar("vj_npc_snd_track"):GetInt() == 1 && GetConVar("VJ_CoFR_Boss_Music"):GetInt() == 1 then self.HasSoundTrack = true self:StartSoundTrack() end
         end
     end)
 end
@@ -272,7 +272,7 @@ function ENT:OnDamaged(dmginfo, hitgroup, status)
             rico:SetOrigin(dmginfo:GetDamagePosition())
             rico:SetScale(4) -- Size
             rico:SetMagnitude(2) -- Effect type | 1 = Animated | 2 = Basic
-            util.Effect("VJ_COFR_Rico", rico)
+            util.Effect("VJ_CoFR_Rico", rico)
         end
     end
 end
@@ -280,13 +280,13 @@ end
 function ENT:OnDeath(dmginfo, hitgroup, status)
     if status == "Init" then
         self:DoChangeMovementType(VJ_MOVETYPE_GROUND)
-        VJ_COFR_DeathCode(self)
-        VJ_COFR_StaticCorpseCheck(self)
+        VJ_CoFR_DeathCode(self)
+        VJ_CoFR_StaticCorpseCheck(self)
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)
-    VJ_COFR_ApplyCorpse(self, corpse)
+    VJ_CoFR_ApplyCorpse(self, corpse)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:CustomOnRemove()

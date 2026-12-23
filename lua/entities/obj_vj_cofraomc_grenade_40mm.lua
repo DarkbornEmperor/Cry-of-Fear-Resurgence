@@ -28,7 +28,7 @@ ENT.RadiusDamage = 80
 ENT.RadiusDamageUseRealisticRadius = true
 ENT.RadiusDamageType = DMG_BLAST
 ENT.RadiusDamageForce = 90
-ENT.CollisionDecal = "VJ_COFR_Scorch"
+ENT.CollisionDecal = "VJ_CoFR_Scorch"
 ENT.SoundTbl_OnRemove = {
     "vj_cofr/aom/weapons/grenade/explode3.wav",
     "vj_cofr/aom/weapons/grenade/explode4.wav",

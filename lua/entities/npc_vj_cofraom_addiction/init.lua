@@ -13,7 +13,7 @@ ENT.VJ_ID_Boss = true
 ENT.CanTurnWhileMoving = false
 ENT.BloodColor = VJ.BLOOD_COLOR_RED
 ENT.BloodParticle = "vj_cofr_blood_red"
-ENT.BloodDecal = "VJ_COFR_Blood_Red"
+ENT.BloodDecal = "VJ_CoFR_Blood_Red"
 ENT.HasMeleeAttack = true
 ENT.TimeUntilMeleeAttackDamage = false
 ENT.HasRangeAttack = true
@@ -76,7 +76,7 @@ ENT.Addiction_Type = 0
     -- 1 = Dark Assistance
     -- 2 = Remod
 
-util.AddNetworkString("VJ_COFR_Addiction_Damage")
+util.AddNetworkString("VJ_CoFR_Addiction_Damage")
 
 local sdFistsAtt = {
     "vj_cofr/aom/addiction/david_hurt.wav",
@@ -93,19 +93,19 @@ local math_random = math.random
 local math_rand = math.Rand
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:PreInit()
-    if GetConVar("VJ_COFR_Boss_Music"):GetInt() == 0 then
+    if GetConVar("VJ_CoFR_Boss_Music"):GetInt() == 0 then
         self.HasSoundTrack = false
     end
-    if GetConVar("VJ_COFR_CoFvsAoM"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_CoFvsAoM"):GetInt() == 1 then
         self.VJ_NPC_Class = {"CLASS_AFRAID_OF_MONSTERS"}
     end
-    if GetConVar("VJ_COFR_Difficulty"):GetInt() == 1 then // Easy
+    if GetConVar("VJ_CoFR_Difficulty"):GetInt() == 1 then // Easy
         self.MeleeAttackDamage_Hands = 5
         self.MeleeAttackDamage_Axe = 10
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 2 then // Medium
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 2 then // Medium
         self.MeleeAttackDamage_Hands = 10
         self.MeleeAttackDamage_Axe = 15
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 3 or GetConVar("VJ_COFR_Difficulty"):GetInt() == 4 then // Difficult & Nightmare
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 3 or GetConVar("VJ_CoFR_Difficulty"):GetInt() == 4 then // Difficult & Nightmare
         self.MeleeAttackDamage_Hands = 20
         self.MeleeAttackDamage_Axe = 25
     end
@@ -177,7 +177,7 @@ function ENT:OnAlert(ent)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:Controller_Initialize(ply, controlEnt)
-    if GetConVar("VJ_COFR_Addiction_SwitchMelee"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_Addiction_SwitchMelee"):GetInt() == 1 then
         ply:ChatPrint("JUMP: Switch melee")
         ply:ChatPrint("NOTE: Switching melee will cause a 15/20 second delay until able to switch again.")
     end
@@ -192,7 +192,7 @@ function ENT:Controller_Initialize(ply, controlEnt)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:Addiction_Damage(dmginfo)
-    net.Start("VJ_COFR_Addiction_Damage")
+    net.Start("VJ_CoFR_Addiction_Damage")
         net.WriteEntity(self)
         net.WriteEntity(dmginfo:GetAttacker())
     net.Broadcast()
@@ -200,7 +200,7 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnThinkActive()
     if self.Dead then return end
-    if GetConVar("VJ_COFR_Addiction_SwitchMelee"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_Addiction_SwitchMelee"):GetInt() == 1 then
         local curTime = CurTime()
         local ene = self.EnemyData.Target
         local controlled = self.VJ_Controlled
@@ -215,7 +215,7 @@ function ENT:OnThinkActive()
         self:FireSprite()
         self.Addiction_FireIgnite = VJ.CreateSound(self, self.SoundTbl_FireIgnite, 75, 100)
         self.Addiction_FireLoop = VJ.CreateSound(self, self.SoundTbl_FireLoop, 75, 100)
-        timer.Create("VJ_COFR_Addiction_Fire" .. self:EntIndex(), 1, 15, function()
+        timer.Create("VJ_CoFR_Addiction_Fire" .. self:EntIndex(), 1, 15, function()
             if IsValid(self) && self.Addiction_OnFire then
                 /*if IsValid(ene) && ene:WaterLevel() != 3 then*/
                     VJ.ApplyRadiusDamage(self, self, self:GetPos(), 150, 1, DMG_BURN, true, true)
@@ -343,7 +343,7 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnDamaged(dmginfo, hitgroup, status)
     if status == "Init" then
-        if GetConVar("VJ_COFR_Addiction_SelfDamage"):GetInt() == 1 then
+        if GetConVar("VJ_CoFR_Addiction_SelfDamage"):GetInt() == 1 then
             if dmginfo:IsDamageType(DMG_SLASH) or dmginfo:IsDamageType(DMG_CLUB) then
                 dmginfo:ScaleDamage(0.5)
             else
@@ -359,7 +359,7 @@ function ENT:OnDamaged(dmginfo, hitgroup, status)
                     self:Addiction_Damage(dmginfo)
                 end
                 if eneVictim:IsPlayer() then
-                    net.Start("VJ_COFR_Addiction_ScreenEffect")
+                    net.Start("VJ_CoFR_Addiction_ScreenEffect")
                         net.WriteEntity(eneVictim)
                     net.Send(eneVictim)
                 end
@@ -367,7 +367,7 @@ function ENT:OnDamaged(dmginfo, hitgroup, status)
             return
         end
     elseif status == "PreDamage" then
-        if GetConVar("VJ_COFR_Addiction_SelfDamage"):GetInt() == 0 then
+        if GetConVar("VJ_CoFR_Addiction_SelfDamage"):GetInt() == 0 then
             dmginfo:ScaleDamage(0.5)
         end
     end
@@ -377,7 +377,7 @@ function ENT:OnFlinch(dmginfo, hitgroup, status)
     if status == "Init" then
         -- Prevent flinching if already switching melee
         return self:GetSequenceActivity(self:GetIdealSequence()) == ACT_BIG_FLINCH
-    elseif status == "Execute" && GetConVar("VJ_COFR_Addiction_SwitchMelee"):GetInt() == 1 then
+    elseif status == "Execute" && GetConVar("VJ_CoFR_Addiction_SwitchMelee"):GetInt() == 1 then
         local curTime = CurTime()
         self.Addiction_NextChangeMeleeT = curTime + math_rand(15,20)
     end
@@ -390,19 +390,19 @@ function ENT:OnDeath(dmginfo, hitgroup, status)
             if IsValid(self.fireFX) then self.fireFX:Remove() end
             self.Addiction_FireOff = VJ.CreateSound(self, self.SoundTbl_FireOff, 75, 100)
             VJ.STOPSOUND(self.Addiction_FireLoop)
-            timer.Remove("VJ_COFR_Addiction_Fire")
+            timer.Remove("VJ_CoFR_Addiction_Fire")
         end
-        VJ_COFR_DeathCode(self)
-        VJ_COFR_StaticCorpseCheck(self)
+        VJ_CoFR_DeathCode(self)
+        VJ_CoFR_StaticCorpseCheck(self)
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)
-    VJ_COFR_ApplyCorpse(self, corpse)
+    VJ_CoFR_ApplyCorpse(self, corpse)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:CustomOnRemove()
-    timer.Remove("VJ_COFR_Addiction_Fire")
+    timer.Remove("VJ_CoFR_Addiction_Fire")
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 ENT.FootSteps = {

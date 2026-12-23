@@ -30,16 +30,16 @@ ENT.SoundTbl_MeleeAttackMiss =
 local math_random = math.random
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:PreInit()
-    if GetConVar("VJ_COFR_Difficulty"):GetInt() == 1 then // Easy
+    if GetConVar("VJ_CoFR_Difficulty"):GetInt() == 1 then // Easy
         self.StartHealth = 20
         self.MeleeAttackDamage = 5
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 2 then // Medium
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 2 then // Medium
         self.StartHealth = 40
         self.MeleeAttackDamage = 7
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 3 then // Difficult
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 3 then // Difficult
         self.StartHealth = 70
         self.MeleeAttackDamage = 10
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 4 then // Nightmare
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 4 then // Nightmare
         self.StartHealth = 110
         self.MeleeAttackDamage = 20
     end
@@ -62,7 +62,7 @@ function ENT:OnDamaged(dmginfo, hitgroup, status)
         rico:SetOrigin(dmginfo:GetDamagePosition())
         rico:SetScale(5) -- Size
         rico:SetMagnitude(math_random(1,2)) -- Effect type | 1 = Animated | 2 = Basic
-        util.Effect("VJ_COFR_Rico", rico)
+        util.Effect("VJ_CoFR_Rico", rico)
     elseif status == "PreDamage" then
         dmginfo:ScaleDamage(0.5)
         if self.HasSounds && self.HasImpactSounds then VJ.EmitSound(self, "vj_cofr/cof/faster/faster_headhit" .. math_random(1,4) .. ".wav", 75, 100) end
@@ -71,8 +71,8 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnDeath(dmginfo, hitgroup, status)
     if status == "Init" then
-        VJ_COFR_DeathCode(self)
-        VJ_COFR_StaticCorpseCheck(self)
+        VJ_CoFR_DeathCode(self)
+        VJ_CoFR_StaticCorpseCheck(self)
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------

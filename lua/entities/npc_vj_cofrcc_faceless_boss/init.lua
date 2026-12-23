@@ -21,7 +21,7 @@ ENT.SoundTbl_SoundTrack =
     "vj_cofr/cofcc/facelessboss/sound3.mp3"
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:PreInit()
-    if GetConVar("VJ_COFR_Boss_Music"):GetInt() == 0 then
+    if GetConVar("VJ_CoFR_Boss_Music"):GetInt() == 0 then
         self.HasSoundTrack = false
     end
 end

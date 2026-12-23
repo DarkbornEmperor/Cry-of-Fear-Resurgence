@@ -49,7 +49,7 @@ ENT.FaceHead_NextFacelessSpawnT = 0
 local CurTime = CurTime
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:PreInit()
-    if GetConVar("VJ_COFR_Boss_Music"):GetInt() == 0 then
+    if GetConVar("VJ_CoFR_Boss_Music"):GetInt() == 0 then
         self.HasSoundTrack = false
     end
 end
@@ -67,7 +67,7 @@ function ENT:Init()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:Controller_Initialize(ply, controlEnt)
-    if GetConVar("VJ_COFR_FaceHead_SummonFaceless"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_FaceHead_SummonFaceless"):GetInt() == 1 then
         ply:ChatPrint("JUMP: Summon Faceless")
         ply:ChatPrint("NOTE: Summoning Faceless will cause a 20 second delay until able to spawn more and the current Faceless are dead.")
     end
@@ -82,7 +82,7 @@ function ENT:Controller_Initialize(ply, controlEnt)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnThinkActive()
-    if GetConVar("VJ_COFR_FaceHead_SummonFaceless"):GetInt() == 0 then return end
+    if GetConVar("VJ_CoFR_FaceHead_SummonFaceless"):GetInt() == 0 then return end
     local curTime = CurTime()
     local controlled = self.VJ_Controlled
     if IsValid(self.EnemyData.Target) && curTime > self.FaceHead_NextFacelessSpawnT && !IsValid(self.faceless1) && !IsValid(self.faceless2) && !IsValid(self.faceless3) && !IsValid(self.faceless4) && !IsValid(self.faceless5) && ((!controlled) or (controlled && self.VJ_Controller:GetPlayer():KeyDown(IN_JUMP))) then

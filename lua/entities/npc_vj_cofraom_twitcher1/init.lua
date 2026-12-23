@@ -10,7 +10,7 @@ ENT.VJ_NPC_Class = {"CLASS_CRY_OF_FEAR"}
 ENT.CanTurnWhileMoving = false
 ENT.BloodColor = VJ.BLOOD_COLOR_RED
 ENT.BloodParticle = "vj_cofr_blood_red"
-ENT.BloodDecal = "VJ_COFR_Blood_Red"
+ENT.BloodDecal = "VJ_CoFR_Blood_Red"
 ENT.HasMeleeAttack = true
 ENT.TimeUntilMeleeAttackDamage = false
 ENT.DamageResponse = "OnlySearch"
@@ -75,7 +75,7 @@ ENT.Twitcher_Type = 0
 local math_random = math.random
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:PreInit()
-    if GetConVar("VJ_COFR_CoFvsAoM"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_CoFvsAoM"):GetInt() == 1 then
         self.VJ_NPC_Class = {"CLASS_AFRAID_OF_MONSTERS"}
     end
     if self.SetStats then self:SetStats() end
@@ -224,13 +224,13 @@ function ENT:PreInit()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:SetStats()
-    if GetConVar("VJ_COFR_Difficulty"):GetInt() == 1 then // Easy
+    if GetConVar("VJ_CoFR_Difficulty"):GetInt() == 1 then // Easy
         self.StartHealth = 70
         self.MeleeAttackDamage = 5
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 2 then // Medium
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 2 then // Medium
         self.StartHealth = 90
         self.MeleeAttackDamage = 10
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 3 or GetConVar("VJ_COFR_Difficulty"):GetInt() == 4 then // Difficult & Nightmare
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 3 or GetConVar("VJ_CoFR_Difficulty"):GetInt() == 4 then // Difficult & Nightmare
         self.StartHealth = 160
         self.MeleeAttackDamage = 20
     end
@@ -256,7 +256,7 @@ function ENT:Twitcher_Init()
     if myMDL == "models/vj_cofr/aom/twitcher2_girl.mdl" or myMDL == "models/vj_cofr/aomr/twitcher2_girl.mdl" then
         self:DrawShadow(false)
     end
-    if GetConVar("VJ_COFR_Twitcher_Invisible"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_Twitcher_Invisible"):GetInt() == 1 then
         if math_random(1,10) == 1 then
             self.Twitcher_Invisible = true
             self:SetNoDraw(true)
@@ -278,7 +278,7 @@ function ENT:TwitcherSounds()
         "vj_cofr/aom/twitcher/zo_pain1.wav",
         "vj_cofr/aom/twitcher/zo_pain2.wav"
     }
-    if GetConVar("VJ_COFR_Twitcher_RandomSounds"):GetInt() == 0 then
+    if GetConVar("VJ_CoFR_Twitcher_RandomSounds"):GetInt() == 0 then
         if self.Twitcher_Type == 0 or self.Twitcher_Type == 2 or self.Twitcher_Type == 6 or self.Twitcher_Type == 8 then
             self.SoundTbl_Alert = {
                 "vj_cofr/aom/twitcher/zo_alert10.wav",
@@ -301,7 +301,7 @@ function ENT:TwitcherSounds()
             }
         end
     end
-    if GetConVar("VJ_COFR_Twitcher_RandomSounds"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_Twitcher_RandomSounds"):GetInt() == 1 then
         local twitcherSounds = math_random(1,2)
         if twitcherSounds == 1 then
             self.SoundTbl_Alert = {
@@ -396,8 +396,8 @@ end
 function ENT:OnDeath(dmginfo, hitgroup, status)
     if status == "Init" then
         if math_random(1,3) == 1 then self.CanGib = true end
-        VJ_COFR_DeathCode(self)
-        VJ_COFR_StaticCorpseCheck(self)
+        VJ_CoFR_DeathCode(self)
+        VJ_CoFR_StaticCorpseCheck(self)
     elseif status == "DeathAnim" then
         if hitgroup == HITGROUP_HEAD then
             self.AnimTbl_Death = ACT_DIE_HEADSHOT
@@ -424,17 +424,17 @@ function ENT:HandleGibOnDeath(dmginfo, hitgroup)
         util.Effect("bloodspray", effectData)
         util.Effect("bloodspray", effectData)
     end
-    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib1.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 40))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib2.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 1, 40))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib3.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(1, 0, 40))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_hand.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(1, 15, 30))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_bone.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 50))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_kidney.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 41))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_guts1.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 42))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_heart.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 45))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_ribs.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 1, 45))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_skull.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 60))})
-    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_leg.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 15))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib1.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib2.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 1, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib3.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(1, 0, 40))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_hand.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(1, 15, 30))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_bone.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 50))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_kidney.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 41))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_guts1.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 42))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_heart.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 45))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_ribs.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 1, 45))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_skull.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 60))})
+    self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_leg.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 0, 15))})
     self:PlaySoundSystem("Gib", "vj_cofr/fx/bodysplat.wav")
     return true, {AllowSound = false}
 end
@@ -449,7 +449,7 @@ function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)
         corpse:SetRenderFX(kRenderFxDistort)
         corpse:SetRenderMode(RENDERMODE_TRANSADD)
     end
-    VJ_COFR_ApplyCorpse(self, corpse)
+    VJ_CoFR_ApplyCorpse(self, corpse)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnFootstepSound(moveType, sdFile)

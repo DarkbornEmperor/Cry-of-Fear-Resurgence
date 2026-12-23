@@ -13,7 +13,7 @@ ENT.VJ_ID_Boss = true
 ENT.CanTurnWhileMoving = false
 ENT.BloodColor = VJ.BLOOD_COLOR_RED
 ENT.BloodParticle = "vj_cofr_blood_red"
-ENT.BloodDecal = "VJ_COFR_Blood_Red"
+ENT.BloodDecal = "VJ_CoFR_Blood_Red"
 ENT.HasMeleeAttack = false
 ENT.AnimTbl_MeleeAttack = "vjseq_attack_sledgehammer"
 ENT.TimeUntilMeleeAttackDamage = false
@@ -89,10 +89,10 @@ local math_random = math.random
 local math_rand = math.Rand
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:PreInit()
-    if GetConVar("VJ_COFR_Boss_Music"):GetInt() == 0 then
+    if GetConVar("VJ_CoFR_Boss_Music"):GetInt() == 0 then
         self.HasSoundTrack = false
     end
-    if GetConVar("VJ_COFR_BookSimon_Normal"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_BookSimon_Normal"):GetInt() == 1 then
         local bookSimon_Type = math_random(1,3)
         if bookSimon_Type == 1 then
             self.BookSimon_Shotgun = true
@@ -103,7 +103,7 @@ function ENT:PreInit()
             self.BookSimon_SledgehammerFlare = true
         end
     end
-    if GetConVar("VJ_COFR_BookSimon_Normal"):GetInt() == 0 then
+    if GetConVar("VJ_CoFR_BookSimon_Normal"):GetInt() == 0 then
         local bookSimon_Type = math_random(1,6)
         if bookSimon_Type == 1 then
             self.BookSimon_Shotgun = true
@@ -143,12 +143,12 @@ end
 local colorBlack = Color(0, 0, 0, 255)
 --
 function ENT:Init()
-    if GetConVar("VJ_COFR_Suicider_NewSound"):GetInt() == 1 && GetConVar("VJ_COFR_OldWepSounds"):GetInt() == 0 then
+    if GetConVar("VJ_CoFR_Suicider_NewSound"):GetInt() == 1 && GetConVar("VJ_CoFR_OldWepSounds"):GetInt() == 0 then
         self.SoundTbl_Glock = "VJ.CoFR_Glock.Single"
-    elseif GetConVar("VJ_COFR_Suicider_NewSound"):GetInt() == 0 && GetConVar("VJ_COFR_OldWepSounds"):GetInt() == 1 then
+    elseif GetConVar("VJ_CoFR_Suicider_NewSound"):GetInt() == 0 && GetConVar("VJ_CoFR_OldWepSounds"):GetInt() == 1 then
         self.SoundTbl_Glock = "VJ.CoFR_Glock_Old.Single"
     end
-    if GetConVar("VJ_COFR_OldWepSounds"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_OldWepSounds"):GetInt() == 1 then
         self.SoundTbl_Shotgun = "VJ.CoFR_Shotgun_Old.Single"
 
         self.SoundTbl_ShotgunPump =
@@ -332,7 +332,7 @@ function ENT:FireFX()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:DoImpactEffect(tr, damageType)
-    return VJ.COFR_Effect_Impact(tr)
+    return VJ.CoFR_Effect_Impact(tr)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:TranslateActivity(act)
@@ -401,7 +401,7 @@ function ENT:OnRangeAttackExecute(status, enemy, projectile)
                 Src = attPos,
                 Dir = aimPos,
                 Spread = Vector(spread, spread, 0),
-                TracerName = "VJ_COFR_Tracer",
+                TracerName = "VJ_CoFR_Tracer",
                 Damage = self:ScaleByDifficulty(5),
                 Force = 1,
                 AmmoType = "Buckshot"
@@ -412,7 +412,7 @@ function ENT:OnRangeAttackExecute(status, enemy, projectile)
                 Src = attPos,
                 Dir = aimPos,
                 Spread = Vector(spread, spread, 0),
-                TracerName = "VJ_COFR_Tracer",
+                TracerName = "VJ_CoFR_Tracer",
                 Damage = self:ScaleByDifficulty(13),
                 Force = 5,
                 AmmoType = "Pistol"
@@ -430,7 +430,7 @@ function ENT:OnRangeAttackExecute(status, enemy, projectile)
                 Src = attPos,
                 Dir = aimPos,
                 Spread = Vector(spread, spread, 0),
-                TracerName = "VJ_COFR_Tracer",
+                TracerName = "VJ_CoFR_Tracer",
                 Damage = self:ScaleByDifficulty(7),
                 Force = 5,
                 AmmoType = "SMG1"
@@ -441,7 +441,7 @@ function ENT:OnRangeAttackExecute(status, enemy, projectile)
                 Src = attPos,
                 Dir = aimPos,
                 Spread = Vector(spread, spread, 0),
-                TracerName = "VJ_COFR_Tracer",
+                TracerName = "VJ_CoFR_Tracer",
                 Damage = self:ScaleByDifficulty(16),
                 Force = 5
             })
@@ -461,8 +461,8 @@ local colorBlack = Color(0, 0, 0, 255)
 --
 function ENT:OnDeath(dmginfo, hitgroup, status)
     if status == "Init" then
-        VJ_COFR_DeathCode(self)
-        VJ_COFR_StaticCorpseCheck(self)
+        VJ_CoFR_DeathCode(self)
+        VJ_CoFR_StaticCorpseCheck(self)
     elseif status == "Finish" then
         -- Screen flash effect for all the players
         for _, v in ipairs(player.GetHumans()) do
@@ -472,7 +472,7 @@ function ENT:OnDeath(dmginfo, hitgroup, status)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)
-    VJ_COFR_ApplyCorpse(self, corpse)
+    VJ_CoFR_ApplyCorpse(self, corpse)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 ENT.FootSteps = {

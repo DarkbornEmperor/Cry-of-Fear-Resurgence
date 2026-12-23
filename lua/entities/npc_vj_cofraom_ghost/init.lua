@@ -11,7 +11,7 @@ ENT.VJ_NPC_Class = {"CLASS_CRY_OF_FEAR"}
 ENT.CanTurnWhileMoving = false
 ENT.BloodColor = VJ.BLOOD_COLOR_RED
 ENT.BloodParticle = "vj_cofr_blood_red"
-ENT.BloodDecal = "VJ_COFR_Blood_Red"
+ENT.BloodDecal = "VJ_CoFR_Blood_Red"
 ENT.HasMeleeAttack = true
 ENT.AnimTbl_MeleeAttack = "vjseq_attack1"
 ENT.TimeUntilMeleeAttackDamage = false
@@ -82,16 +82,16 @@ local math_random = math.random
 local math_rand = math.Rand
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:PreInit()
-    if GetConVar("VJ_COFR_CoFvsAoM"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_CoFvsAoM"):GetInt() == 1 then
         self.VJ_NPC_Class = {"CLASS_AFRAID_OF_MONSTERS"}
     end
-    if GetConVar("VJ_COFR_Difficulty"):GetInt() == 1 then // Easy
+    if GetConVar("VJ_CoFR_Difficulty"):GetInt() == 1 then // Easy
         self.StartHealth = 100
         self.GhostDamage = 10
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 2 then // Medium
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 2 then // Medium
         self.StartHealth = 200
         self.GhostDamage = 10
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 3 or GetConVar("VJ_COFR_Difficulty"):GetInt() == 4 then // Difficult & Nightmare
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 3 or GetConVar("VJ_CoFR_Difficulty"):GetInt() == 4 then // Difficult & Nightmare
         self.StartHealth = 300
         self.GhostDamage = 50
     end
@@ -158,16 +158,16 @@ function ENT:OnMeleeAttackExecute(status, ent, isProp)
         local curTime = CurTime()
         if ent:IsPlayer() && !ent.Ghost_Tinnitus && curTime > self.Ghost_NextTinnitusSoundT then
             ent.Ghost_Tinnitus = true
-            timer.Create("VJ_COFR_PlyTinnitus" .. ent:EntIndex(), SoundDuration("vj_cofr/aom/ghost/ear_ringing.wav"), 1, function() if IsValid(ent) && ent:Alive() && ent.Ghost_Tinnitus then ent.Ghost_Tinnitus = false end end)
-            if self.HasSounds && GetConVar("VJ_COFR_Ghost_SlowSound"):GetInt() == 1 then
+            timer.Create("VJ_CoFR_PlyTinnitus" .. ent:EntIndex(), SoundDuration("vj_cofr/aom/ghost/ear_ringing.wav"), 1, function() if IsValid(ent) && ent:Alive() && ent.Ghost_Tinnitus then ent.Ghost_Tinnitus = false end end)
+            if self.HasSounds && GetConVar("VJ_CoFR_Ghost_SlowSound"):GetInt() == 1 then
                 self.Ghost_TinnitusSound = CreateSound(ent, self.SoundTbl_Tinnitus)
                 self.Ghost_TinnitusSound:Play()
                 self.Ghost_TinnitusSound:SetSoundLevel(100)
-                hook.Add("Think", "VJ_COFR_GhostTinnitus" .. ent:EntIndex(), function()
-                    if IsValid(ent) && !ent:Alive() && self.Ghost_TinnitusSound then self.Ghost_TinnitusSound:FadeOut(1) hook.Remove("Think", "VJ_COFR_GhostTinnitus" .. ent:EntIndex()) ent.Ghost_Tinnitus = false timer.Remove("VJ_COFR_PlyTinnitus" .. ent:EntIndex()) self.Ghost_NextTinnitusSoundT = curTime + 0 end
+                hook.Add("Think", "VJ_CoFR_GhostTinnitus" .. ent:EntIndex(), function()
+                    if IsValid(ent) && !ent:Alive() && self.Ghost_TinnitusSound then self.Ghost_TinnitusSound:FadeOut(1) hook.Remove("Think", "VJ_CoFR_GhostTinnitus" .. ent:EntIndex()) ent.Ghost_Tinnitus = false timer.Remove("VJ_CoFR_PlyTinnitus" .. ent:EntIndex()) self.Ghost_NextTinnitusSoundT = curTime + 0 end
                 end)
             end
-            net.Start("VJ_COFR_Ghost_ScreenEffect")
+            net.Start("VJ_CoFR_Ghost_ScreenEffect")
                 net.WriteEntity(ent)
             net.Send(ent)
             self.Ghost_NextTinnitusSoundT = curTime + SoundDuration("vj_cofr/aom/ghost/ear_ringing.wav")
@@ -181,8 +181,8 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnDeath(dmginfo, hitgroup, status)
     if status == "Init" then
-        VJ_COFR_DeathCode(self)
-        VJ_COFR_StaticCorpseCheck(self)
+        VJ_CoFR_DeathCode(self)
+        VJ_CoFR_StaticCorpseCheck(self)
     elseif status == "DeathAnim" then
         if hitgroup == HITGROUP_HEAD then
             self.AnimTbl_Death = ACT_DIE_HEADSHOT
@@ -193,7 +193,7 @@ function ENT:OnDeath(dmginfo, hitgroup, status)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)
-    VJ_COFR_ApplyCorpse(self, corpse)
+    VJ_CoFR_ApplyCorpse(self, corpse)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnFootstepSound(moveType, sdFile)

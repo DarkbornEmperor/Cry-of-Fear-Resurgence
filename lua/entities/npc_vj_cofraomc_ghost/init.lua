@@ -48,7 +48,7 @@ function ENT:Ghost_DoElecEffect(startPos, hitPos, hitNormal, attachment, timeDec
     elec:SetEntity(self)
     elec:SetAttachment(attachment)
     elec:SetScale(2.2 - timeDecrease)
-    util.Effect("VJ_COFR_Electric_Charge", elec)
+    util.Effect("VJ_CoFR_Electric_Charge", elec)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnRangeAttack(status, enemy)
@@ -124,9 +124,9 @@ function ENT:OnRangeAttackExecute(status, enemy, projectile)
         elec:SetOrigin(hitPos)
         elec:SetEntity(self)
         elec:SetAttachment(1)
-        util.Effect("VJ_COFR_Electric", elec)
+        util.Effect("VJ_CoFR_Electric", elec)
         elec:SetAttachment(2)
-        util.Effect("VJ_COFR_Electric", elec)
+        util.Effect("VJ_CoFR_Electric", elec)
 
         VJ.ApplyRadiusDamage(self, self, hitPos, 30, self.GhostDamage, DMG_SHOCK, true, false, {Force = 90})
 
@@ -137,8 +137,8 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnDeath(dmginfo, hitgroup, status)
     if status == "Init" then
-        VJ_COFR_DeathCode(self)
-        VJ_COFR_StaticCorpseCheck(self)
+        VJ_CoFR_DeathCode(self)
+        VJ_CoFR_StaticCorpseCheck(self)
     elseif status == "DeathAnim" then
         if hitgroup == HITGROUP_HEAD then
             self.AnimTbl_Death = ACT_DIE_HEADSHOT

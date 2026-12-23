@@ -12,7 +12,7 @@ ENT.VJ_ID_Boss = true
 ENT.CanTurnWhileMoving = false
 ENT.BloodColor = VJ.BLOOD_COLOR_RED
 ENT.BloodParticle = "vj_cofr_blood_red"
-ENT.BloodDecal = "VJ_COFR_Blood_Red"
+ENT.BloodDecal = "VJ_CoFR_Blood_Red"
 ENT.HasMeleeAttack = true
 ENT.AnimTbl_MeleeAttack = "vjseq_attack1"
 ENT.TimeUntilMeleeAttackDamage = false
@@ -61,16 +61,16 @@ ENT.SoundTbl_Impact = {
 local math_random = math.random
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:PreInit()
-    if GetConVar("VJ_COFR_Boss_Music"):GetInt() == 0 then
+    if GetConVar("VJ_CoFR_Boss_Music"):GetInt() == 0 then
         self.HasSoundTrack = false
     end
-    if GetConVar("VJ_COFR_Difficulty"):GetInt() == 1 then // Easy
+    if GetConVar("VJ_CoFR_Difficulty"):GetInt() == 1 then // Easy
         self.StartHealth = 80
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 2 then // Medium
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 2 then // Medium
         self.StartHealth = 130
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 3 then // Difficult
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 3 then // Difficult
         self.StartHealth = 180
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 4 then // Nightmare
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 4 then // Nightmare
         self.StartHealth = 180
     end
 end
@@ -94,7 +94,7 @@ function ENT:Mace_Init()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:Init()
-    if GetConVar("VJ_COFR_Mace_Damage"):GetInt() == 0 then
+    if GetConVar("VJ_CoFR_Mace_Damage"):GetInt() == 0 then
         self.CanFlinch = true
         self.FlinchChance = 14
     end
@@ -152,7 +152,7 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnDamaged(dmginfo, hitgroup, status)
     if status == "Init" then
-        if GetConVar("VJ_COFR_Mace_Damage"):GetInt() == 1 then
+        if GetConVar("VJ_CoFR_Mace_Damage"):GetInt() == 1 then
             if dmginfo:IsDamageType(DMG_SHOCK) or dmginfo:IsExplosionDamage() then
                 dmginfo:ScaleDamage(0.2)
             else
@@ -164,7 +164,7 @@ function ENT:OnDamaged(dmginfo, hitgroup, status)
             return
         end
     elseif status == "PreDamage" then
-        if GetConVar("VJ_COFR_Mace_Damage"):GetInt() == 0 then
+        if GetConVar("VJ_CoFR_Mace_Damage"):GetInt() == 0 then
             dmginfo:ScaleDamage(0.2)
         end
     end
@@ -172,13 +172,13 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnDeath(dmginfo, hitgroup, status)
     if status == "Init" then
-        VJ_COFR_DeathCode(self)
-        VJ_COFR_StaticCorpseCheck(self)
+        VJ_CoFR_DeathCode(self)
+        VJ_CoFR_StaticCorpseCheck(self)
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)
-    VJ_COFR_ApplyCorpse(self, corpse)
+    VJ_CoFR_ApplyCorpse(self, corpse)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnFootstepSound(moveType, sdFile)

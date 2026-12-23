@@ -28,7 +28,7 @@ SWEP.Primary.ClipSize = 7
 SWEP.Primary.Ammo = "357"
 SWEP.Primary.Sound = "VJ.CoFRAoM_Deagle.Single"
 SWEP.PrimaryEffects_ShellType = "ShellEject"
-SWEP.Primary.TracerType = "VJ_COFR_Tracer"
+SWEP.Primary.TracerType = "VJ_CoFR_Tracer"
 SWEP.PrimaryEffects_MuzzleFlash = false
 
 local math_random = math.random
@@ -39,13 +39,13 @@ SWEP.DryFireSound =
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function SWEP:Init()
     self:SetModelScale(0.75)
-    if GetConVar("VJ_COFR_Human_OriginalWepDamage"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_Human_OriginalWepDamage"):GetInt() == 1 then
         self.Primary.Damage = 150
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function SWEP:DoImpactEffect(tr, damageType)
-    return VJ.COFR_Effect_Impact(tr)
+    return VJ.CoFR_Effect_Impact(tr)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function SWEP:PrimaryAttackEffects(owner)

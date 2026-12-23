@@ -73,11 +73,11 @@ local entsList_Custom = {
     "npc_vj_cofrcc_crazyrunner_mummy:10"
 }
 ENT.EntitiesToSpawn = {
-    {SpawnPosition = Vector(0, 0, 10), Entities = (GetConVar("VJ_COFR_MapSpawner_CustomCampaign"):GetInt() == 1 && VJ.PICK({entsList_Custom, entsList})) or entsList}
+    {SpawnPosition = Vector(0, 0, 10), Entities = (GetConVar("VJ_CoFR_MapSpawner_CustomCampaign"):GetInt() == 1 && VJ.PICK({entsList_Custom, entsList})) or entsList}
 }
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:Init()
-    if GetConVar("VJ_COFR_Boss_Spawner"):GetInt() == 0 then return end
+    if GetConVar("VJ_CoFR_Boss_Spawner"):GetInt() == 0 then return end
     entsList = {
         "npc_vj_cofr_slower1",
         "npc_vj_cofr_slower3:5",
@@ -149,6 +149,6 @@ function ENT:Init()
         "npc_vj_cofrcc_mummy:60"
     }
     self.EntitiesToSpawn = {
-        {SpawnPosition = Vector(0, 0, 10), Entities = (GetConVar("VJ_COFR_MapSpawner_CustomCampaign"):GetInt() == 1 && VJ.PICK({entsList_Custom, entsList})) or entsList}
+        {SpawnPosition = Vector(0, 0, 10), Entities = (GetConVar("VJ_CoFR_MapSpawner_CustomCampaign"):GetInt() == 1 && VJ.PICK({entsList_Custom, entsList})) or entsList}
     }
 end

@@ -5,25 +5,25 @@ ENT.Author = "Darkborn"
 ENT.Contact = "http://steamcommunity.com/groups/vrejgaming"
 ENT.Category = "Cry of Fear Resurgence"
 
-ENT.VJ_COFR_NPC = true
+ENT.VJ_CoFR_NPC = true
 
 local CurTime = CurTime
 local colorFlash = Color(0, 0, 0, 155)
 
 if CLIENT then
-    net.Receive("VJ_COFR_StrangerScreen", function()
+    net.Receive("VJ_CoFR_StrangerScreen", function()
         local ply = net.ReadEntity()
 
-        ply.VJ_COFR_StrangerScreenT = ply.VJ_COFR_StrangerScreenT or 0
+        ply.VJ_CoFR_StrangerScreenT = ply.VJ_CoFR_StrangerScreenT or 0
 
         local curTime = CurTime()
         local time = 1
-        ply.VJ_COFR_StrangerScreenT = curTime + time
+        ply.VJ_CoFR_StrangerScreenT = curTime + time
 
-        local hookName = "VJ_COFR_StrangerScreen_" .. ply:EntIndex()
+        local hookName = "VJ_CoFR_StrangerScreen_" .. ply:EntIndex()
         hook.Add("RenderScreenspaceEffects", hookName, function()
             curTime = CurTime()
-            if !IsValid(ply) or (IsValid(ply) && (ply:Health() <= 0 or ply.VJ_COFR_StrangerScreenT < curTime)) then
+            if !IsValid(ply) or (IsValid(ply) && (ply:Health() <= 0 or ply.VJ_CoFR_StrangerScreenT < curTime)) then
                 hook.Remove("RenderScreenspaceEffects", hookName)
                 ply:ScreenFade(SCREENFADE.IN, colorFlash, 0.35, 0.25)
                 return
@@ -44,5 +44,5 @@ if CLIENT then
         end)
     end)
 else
-    util.AddNetworkString("VJ_COFR_StrangerScreen")
+    util.AddNetworkString("VJ_CoFR_StrangerScreen")
 end

@@ -25,7 +25,7 @@ ENT.SoundTbl_Spawn =
     "vj_cofr/cofcc/shaimoon/damned2_ritual_2b_mono.wav"
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:PreInit()
-    if GetConVar("VJ_COFR_Boss_Music"):GetInt() == 0 then
+    if GetConVar("VJ_CoFR_Boss_Music"):GetInt() == 0 then
         self.HasSoundTrack = false
     end
 end

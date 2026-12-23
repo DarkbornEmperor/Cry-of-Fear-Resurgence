@@ -16,7 +16,7 @@ ENT.HullType = HULL_SMALL_CENTERED
 ENT.VJ_NPC_Class = {"CLASS_CRY_OF_FEAR"}
 ENT.BloodColor = VJ.BLOOD_COLOR_RED
 ENT.BloodParticle = "vj_cofr_blood_red"
-ENT.BloodDecal = "VJ_COFR_Blood_Red"
+ENT.BloodDecal = "VJ_CoFR_Blood_Red"
 ENT.HasMeleeAttack = true
 ENT.AnimTbl_MeleeAttack = "vjseq_attack1"
 ENT.TimeUntilMeleeAttackDamage = false
@@ -75,7 +75,7 @@ local CurTime = CurTime
 local math_clamp = math.Clamp
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:PreInit()
-    if GetConVar("VJ_COFR_CoFvsAoM"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_CoFvsAoM"):GetInt() == 1 then
         self.VJ_NPC_Class = {"CLASS_AFRAID_OF_MONSTERS"}
     end
 end
@@ -112,17 +112,17 @@ function ENT:OnInput(key, activator, caller, data)
     if key == "melee" then
         self:ExecuteMeleeAttack()
     elseif key == "death_gibs" then
-        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib1.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(1, 0, -30))})
-        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib2.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 2, -30))})
-        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib3.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(3, 0, -30))})
-        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_hand.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 4, -30))})
-        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_bone.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(5, 0, -30))})
-        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_kidney.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 6, -30))})
-        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_guts1.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(-1, 0, -30))})
-        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_heart.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, -2, -30))})
-        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_ribs.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(-3, 0, -30))})
-        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_skull.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, -4, -30))})
-        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_leg.mdl", {CollisionDecal = "VJ_COFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(-5, 0, -30))})
+        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib1.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(1, 0, -30))})
+        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib2.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 2, -30))})
+        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib3.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(3, 0, -30))})
+        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_hand.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 4, -30))})
+        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_bone.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(5, 0, -30))})
+        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_kidney.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, 6, -30))})
+        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_guts1.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(-1, 0, -30))})
+        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_heart.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, -2, -30))})
+        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_ribs.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(-3, 0, -30))})
+        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_skull.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(0, -4, -30))})
+        self:CreateGibEntity("obj_vj_gib", "models/vj_cofr/aom/gibs/agib_leg.mdl", {CollisionDecal = "VJ_CoFR_Blood_Red", CollideSound = gibsCollideSd, Pos = self:LocalToWorld(Vector(-5, 0, -30))})
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -241,14 +241,14 @@ function ENT:OnDeath(dmginfo, hitgroup, status)
     if status == "Init" then
         self:SetPos(self:GetPos() + self:GetUp() * -4)
         self:Devourer_ResetEnt()
-        VJ_COFR_DeathCode(self)
-        VJ_COFR_StaticCorpseCheck(self)
+        VJ_CoFR_DeathCode(self)
+        VJ_CoFR_StaticCorpseCheck(self)
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)
     corpse:SetPoseParameter("tongue_height", 1)
-    VJ_COFR_ApplyCorpse(self, corpse)
+    VJ_CoFR_ApplyCorpse(self, corpse)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:CustomOnRemove()

@@ -50,7 +50,7 @@ function EFFECT:Think()
         if tr.Hit && metalMat[tr.MatType] then
             sound.Play("vj_cofr/fx/ric" .. math_random(1, 5) .. ".wav", self.EndPos, 80, 100)
             local Emitter = ParticleEmitter(self.EndPos)
-            if GetConVar("VJ_COFR_SparkFX"):GetInt() == 1 then
+            if GetConVar("VJ_CoFR_SparkFX"):GetInt() == 1 then
                 for _ = 1, math_random(5,15) do
                     local particle = Emitter:Add("vj_cofr/tracer_middle", self.EndPos)
                     particle:SetVelocity(VectorRand() * math_rand(100,350))

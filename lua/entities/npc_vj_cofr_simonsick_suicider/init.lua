@@ -13,7 +13,7 @@ ENT.VJ_ID_Boss = true
 ENT.CanTurnWhileMoving = false
 ENT.BloodColor = VJ.BLOOD_COLOR_RED
 ENT.BloodParticle = "vj_cofr_blood_red"
-ENT.BloodDecal = "VJ_COFR_Blood_Red"
+ENT.BloodDecal = "VJ_CoFR_Blood_Red"
 ENT.HasMeleeAttack = false
 ENT.HasRangeAttack = true
 ENT.AnimTbl_RangeAttack = false
@@ -62,7 +62,7 @@ local math_random = math.random
 local math_rand = math.Rand
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:PreInit()
-    if GetConVar("VJ_COFR_Boss_Music"):GetInt() == 0 then
+    if GetConVar("VJ_CoFR_Boss_Music"):GetInt() == 0 then
         self.HasSoundTrack = false
     end
 end
@@ -70,7 +70,7 @@ end
 function ENT:SickSimon_Init() end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:Init()
-    if GetConVar("VJ_COFR_OldWepSounds"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_OldWepSounds"):GetInt() == 1 then
         self.SoundTbl_Browning = "VJ.CoFR_Browning_Old.Single"
     end
     self:SickSimon_Init()
@@ -91,7 +91,7 @@ function ENT:OnInput(key, activator, caller, data)
         self:SetBodygroup(0,1)
         local myPos = self:GetPos() + self:OBBCenter()
         local tr = util.TraceLine({start = myPos, endpos = myPos + vecZ50, filter = self})
-        util.Decal("VJ_COFR_Blood_Red", tr.HitPos + tr.HitNormal, tr.HitPos - tr.HitNormal, self)
+        util.Decal("VJ_CoFR_Blood_Red", tr.HitPos + tr.HitNormal, tr.HitPos - tr.HitNormal, self)
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -147,7 +147,7 @@ function ENT:FireFX()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:DoImpactEffect(tr, damageType)
-    return VJ.COFR_Effect_Impact(tr)
+    return VJ.CoFR_Effect_Impact(tr)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnRangeAttack(status, enemy)
@@ -166,7 +166,7 @@ function ENT:OnRangeAttackExecute(status, enemy, projectile)
             Src = attPos,
             Dir = aimPos,
             Spread = Vector(spread, spread, 0),
-            TracerName = "VJ_COFR_Tracer",
+            TracerName = "VJ_CoFR_Tracer",
             Damage = self:ScaleByDifficulty(12),
             Force = 5,
             AmmoType = "Pistol"
@@ -191,20 +191,20 @@ function ENT:OnDamaged(dmginfo, hitgroup, status)
             rico:SetOrigin(dmginfo:GetDamagePosition())
             rico:SetScale(4) -- Size
             rico:SetMagnitude(2) -- Effect type | 1 = Animated | 2 = Basic
-            util.Effect("VJ_COFR_Rico", rico)
+            util.Effect("VJ_CoFR_Rico", rico)
         end
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnDeath(dmginfo, hitgroup, status)
     if status == "Init" then
-        VJ_COFR_DeathCode(self)
-        VJ_COFR_StaticCorpseCheck(self)
+        VJ_CoFR_DeathCode(self)
+        VJ_CoFR_StaticCorpseCheck(self)
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)
-    VJ_COFR_ApplyCorpse(self, corpse)
+    VJ_CoFR_ApplyCorpse(self, corpse)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnFootstepSound(moveType, sdFile)

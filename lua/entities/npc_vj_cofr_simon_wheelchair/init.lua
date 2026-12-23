@@ -18,7 +18,7 @@ ENT.AlliedWithPlayerAllies = true
 ENT.CanTurnWhileMoving = false
 ENT.BloodColor = VJ.BLOOD_COLOR_RED
 ENT.BloodParticle = "vj_cofr_blood_red"
-ENT.BloodDecal = "VJ_COFR_Blood_Red"
+ENT.BloodDecal = "VJ_CoFR_Blood_Red"
 ENT.HasMeleeAttack = false
 ENT.AnimTbl_CallForHelp = false
 ENT.Weapon_Strafe = false
@@ -132,10 +132,10 @@ function ENT:Simon_Init()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:Init()
-    if GetConVar("VJ_COFR_Human_ReloadCover"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_Human_ReloadCover"):GetInt() == 1 then
         self.Weapon_FindCoverOnReload = true
     end
-    if GetConVar("VJ_COFR_Human_Regen"):GetInt() == 1 then
+    if GetConVar("VJ_CoFR_Human_Regen"):GetInt() == 1 then
         self.HealthRegenParams.Enabled = true
     end
     self:Give("weapon_vj_cofr_browning")
@@ -199,8 +199,8 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnDeath(dmginfo, hitgroup, status)
     if status == "Init" then
-        VJ_COFR_DeathCode(self)
-        VJ_COFR_StaticCorpseCheck(self)
+        VJ_CoFR_DeathCode(self)
+        VJ_CoFR_StaticCorpseCheck(self)
     elseif status == "DeathAnim" then
         self:DeathWeaponDrop(dmginfo, hitgroup)
         local activeWep = self:GetActiveWeapon()
@@ -209,7 +209,7 @@ function ENT:OnDeath(dmginfo, hitgroup, status)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)
-    VJ_COFR_ApplyCorpse(self, corpse)
+    VJ_CoFR_ApplyCorpse(self, corpse)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnDeathWeaponDrop(dmginfo, hitgroup, wepEnt)

@@ -14,7 +14,7 @@ ENT.SoundTbl_FollowPlayer =
 local math_random = math.random
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:FlashlightSetup()
-    if GetConVar("VJ_COFR_Flashlight"):GetInt() == 0 then return end
+    if GetConVar("VJ_CoFR_Flashlight"):GetInt() == 0 then return end
     if math_random(1,3) == 1 then
         local myPos = self:GetPos()
         local myAng = self:GetAngles()

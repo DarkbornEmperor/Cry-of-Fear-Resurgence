@@ -44,7 +44,7 @@ ENT.EntitiesToSpawn = {
 }
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:Init()
-    if GetConVar("VJ_COFR_Boss_Spawner"):GetInt() == 0 then return end
+    if GetConVar("VJ_CoFR_Boss_Spawner"):GetInt() == 0 then return end
     entsList = {
         "npc_vj_cofraom_twitcher1",
         "npc_vj_cofraom_twitcher2",

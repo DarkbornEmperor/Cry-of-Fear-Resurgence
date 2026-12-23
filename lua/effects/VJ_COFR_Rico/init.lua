@@ -15,7 +15,7 @@ function EFFECT:Init(data) // You're welcome @DrVrej for not making the effect n
 
     sound.Play("vj_cofr/fx/ric" .. math_random(1,5) .. ".wav", self.Pos, 80, 100)
 
-    /*if GetConVar("VJ_COFR_SparkFX"):GetInt() == 1 then*/
+    /*if GetConVar("VJ_CoFR_SparkFX"):GetInt() == 1 then*/
         for i = 1,math_random(5,15) do
             local particle = Emitter:Add("vj_cofr/tracer_middle", self.Pos)
             particle:SetVelocity(VectorRand() * math_rand(100,350))

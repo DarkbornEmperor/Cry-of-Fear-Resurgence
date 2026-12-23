@@ -12,7 +12,7 @@ ENT.VJ_NPC_Class = {"CLASS_CRY_OF_FEAR"}
 ENT.CanTurnWhileMoving = false
 ENT.BloodColor = VJ.BLOOD_COLOR_RED
 ENT.BloodParticle = "vj_cofr_blood_red"
-ENT.BloodDecal = "VJ_COFR_Blood_Red"
+ENT.BloodDecal = "VJ_CoFR_Blood_Red"
 ENT.HasMeleeAttack = false
 ENT.AnimTbl_MeleeAttack = "vjseq_attack"
 ENT.TimeUntilMeleeAttackDamage = false
@@ -64,24 +64,24 @@ ENT.SoundTbl_Drowned_Suicide =
 -- Custom
 ENT.Drowned_Baby = false
 
-util.AddNetworkString("VJ_COFR_Drowned_Damage")
+util.AddNetworkString("VJ_CoFR_Drowned_Damage")
 
-local nwName = "VJ_COFR_Drowned_Controller"
+local nwName = "VJ_CoFR_Drowned_Controller"
 util.AddNetworkString(nwName)
 
 local math_random = math.random
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:PreInit()
-    if GetConVar("VJ_COFR_Difficulty"):GetInt() == 1 then // Easy
+    if GetConVar("VJ_CoFR_Difficulty"):GetInt() == 1 then // Easy
         self.StartHealth = 17
         self.MeleeAttackDamage = 2
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 2 then // Medium
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 2 then // Medium
         self.StartHealth = 37
         self.MeleeAttackDamage = 4
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 3 then // Difficult
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 3 then // Difficult
         self.StartHealth = 60
         self.MeleeAttackDamage = 8
-    elseif GetConVar("VJ_COFR_Difficulty"):GetInt() == 4 then // Nightmare
+    elseif GetConVar("VJ_CoFR_Difficulty"):GetInt() == 4 then // Nightmare
         self.StartHealth = 80
         self.MeleeAttackDamage = 20
     end
@@ -178,7 +178,7 @@ function ENT:Controller_Initialize(ply, controlEnt)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:Drowned_Damage()
-    net.Start("VJ_COFR_Drowned_Damage")
+    net.Start("VJ_CoFR_Drowned_Damage")
         net.WriteEntity(self)
         net.WriteEntity(self.EnemyData.Target)
     net.Broadcast()
@@ -202,11 +202,11 @@ function ENT:OnRangeAttackExecute(status, enemy, projectile)
         if eneData.Distance > self.RangeAttackMaxDistance or !eneData.Visible or self:CheckRelationship(enemy) == D_LI or enemy.IsVJBaseBullseye then return true end
         if !enemy.Drowned_SuicideAttempt then
             enemy.Drowned_SuicideAttempt = true
-            timer.Create("VJ_COFR_Survive" .. enemy:EntIndex(), SoundDuration("vj_cofr/cof/drowned/suicide_attempt.wav"), 1, function()
+            timer.Create("VJ_CoFR_Survive" .. enemy:EntIndex(), SoundDuration("vj_cofr/cof/drowned/suicide_attempt.wav"), 1, function()
                 if IsValid(enemy) && (enemy:IsPlayer() && enemy:Alive()) or (enemy.VJ_ID_Living && enemy:Health() > 0) && enemy.Drowned_SuicideAttempt then
                     enemy.Drowned_SuicideAttempt = false
                     if enemy:IsPlayer() then
-                        net.Start("VJ_COFR_Survive_ScreenEffect")
+                        net.Start("VJ_CoFR_Survive_ScreenEffect")
                             net.WriteEntity(enemy)
                         net.Send(enemy)
                     end
@@ -215,14 +215,14 @@ function ENT:OnRangeAttackExecute(status, enemy, projectile)
             if self.HasSounds then self.Drowned_Suicide = VJ.CreateSound(enemy, self.SoundTbl_Drowned_Suicide, self.RangeAttackSoundLevel, self:GetSoundPitch(self.RangeAttackSoundPitch)) end
             if enemy.Human_Type == 1 then enemy:PlaySoundSystem("Pain", enemy.SoundTbl_SuicidePanic) end
             if enemy:IsPlayer() then
-                net.Start("VJ_COFR_Drowned_ScreenEffect")
+                net.Start("VJ_CoFR_Drowned_ScreenEffect")
                     net.WriteEntity(enemy)
                 net.Send(enemy)
             end
-            hook.Add("Think", "VJ_COFR_SuicideCheck" .. enemy:EntIndex(), function()
-                if (enemy:IsPlayer() && !enemy:Alive()) or (enemy.VJ_ID_Living && enemy:Health() <= 0) or (enemy.Dead or !IsValid(enemy) or self.Dead or !IsValid(self)) && enemy.Drowned_SuicideAttempt then hook.Remove("Think", "VJ_COFR_SuicideCheck" .. enemy:EntIndex()) enemy.Drowned_SuicideAttempt = false timer.Remove("VJ_COFR_Suicide" .. enemy:EntIndex()) timer.Remove("VJ_COFR_Survive" .. enemy:EntIndex()) end
+            hook.Add("Think", "VJ_CoFR_SuicideCheck" .. enemy:EntIndex(), function()
+                if (enemy:IsPlayer() && !enemy:Alive()) or (enemy.VJ_ID_Living && enemy:Health() <= 0) or (enemy.Dead or !IsValid(enemy) or self.Dead or !IsValid(self)) && enemy.Drowned_SuicideAttempt then hook.Remove("Think", "VJ_CoFR_SuicideCheck" .. enemy:EntIndex()) enemy.Drowned_SuicideAttempt = false timer.Remove("VJ_CoFR_Suicide" .. enemy:EntIndex()) timer.Remove("VJ_CoFR_Survive" .. enemy:EntIndex()) end
             end)
-            timer.Create("VJ_COFR_Suicide" .. enemy:EntIndex(), SoundDuration("vj_cofr/cof/drowned/suicide_attempt.wav"), 1, function()
+            timer.Create("VJ_CoFR_Suicide" .. enemy:EntIndex(), SoundDuration("vj_cofr/cof/drowned/suicide_attempt.wav"), 1, function()
                 if IsValid(self) && IsValid(enemy) && enemy:Visible(self) && !self.Dead then
                     if self.HasSounds then VJ.EmitSound(enemy, "vj_cofr/fx/gibbed.wav", 75, 100) end
                     local eneHP = enemy:Health()
@@ -255,11 +255,11 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnDeath(dmginfo, hitgroup, status)
     if status == "Init" then
-        VJ_COFR_DeathCode(self)
-        VJ_COFR_StaticCorpseCheck(self)
+        VJ_CoFR_DeathCode(self)
+        VJ_CoFR_StaticCorpseCheck(self)
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)
-    VJ_COFR_ApplyCorpse(self, corpse)
+    VJ_CoFR_ApplyCorpse(self, corpse)
 end
