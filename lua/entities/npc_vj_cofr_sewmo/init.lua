@@ -214,15 +214,16 @@ function ENT:OnDamaged(dmginfo, hitgroup, status)
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
+function ENT:OnDamaged(dmginfo, hitgroup, status)
+    if status == "PreDamage" then
+        local hvyDmg = dmginfo:GetDamage() > 30
+        self.FlinchChance = hvyDmg && 6 or 14
+        self.AnimTbl_Flinch = hvyDmg && ACT_BIG_FLINCH or ACT_SMALL_FLINCH
+    end
+end
+---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnFlinch(dmginfo, hitgroup, status)
     if status == "Init" then
-        if dmginfo:GetDamage() > 30 then
-            self.FlinchChance = 6
-            self.AnimTbl_Flinch = ACT_BIG_FLINCH
-        else
-            self.FlinchChance = 14
-            self.AnimTbl_Flinch = ACT_SMALL_FLINCH
-        end
         -- Make sure the barbed wire breaking animation doesn't get interrupted from flinching
         return self:GetSequenceActivity(self:GetIdealSequence()) == ACT_SIGNAL1
     end
