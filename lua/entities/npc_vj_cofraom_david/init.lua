@@ -606,8 +606,8 @@ function ENT:TranslateActivity(act)
         elseif act == ACT_RUN_AIM then
             return self:TranslateActivity(act == ACT_RUN_AIM && ACT_RUN_CROUCH_AIM)
         end
-        local npcState = self:GetNPCState()
     elseif act == ACT_IDLE then
+        local npcState = self:GetNPCState()
         if !self.AnimationTranslations[ACT_IDLE] then
             return self:TranslateActivity(act == ACT_IDLE && ACT_HL2MP_IDLE)
         elseif !self:OnGround() && !self:IsMoving() then
