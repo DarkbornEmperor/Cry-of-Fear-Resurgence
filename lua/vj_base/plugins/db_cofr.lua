@@ -160,9 +160,6 @@ VJ.AddNPC("Meatman (Dead)", "sent_vj_cofrcc_meatman_dead", spawnCategory, {SubCa
 spawnCategory = "CoF Resurgence: AoM"
 VJ.AddCategoryInfo(spawnCategory, {Icon = "vj_cofr/icons/cofraom.png"})
 
--- Apparitions
-VJ.AddNPC("David (Corpse) (Grey)", "sent_vj_cofraom_david_corpse_grey", spawnCategory)
-
 -- Random & Spawners
 VJ.AddNPC("Monster Map Spawner", "sent_vj_cofraom_mapspawner", spawnCategory)
 VJ.AddNPC("Random Monster", "sent_vj_cofraom_mon", spawnCategory)
@@ -234,6 +231,10 @@ VJ.AddNPC("David Leatherhoff (Dead) (Dark Assistance)", "npc_vj_cofraomda_david_
 
 -- Apparitions
 VJ.AddNPC("David (Hanging) (Dark Assistance)", "sent_vj_cofraomda_david_hanging", spawnCategory, {SubCategory = subCategory})
+
+-- Apparitions
+subCategory = "Grey"
+VJ.AddNPC("David (Corpse) (Grey)", "sent_vj_cofraom_david_corpse_grey", spawnCategory, {SubCategory = subCategory})
 
 -- Entities
 VJ.AddEntity("Pills", "sent_vj_cofraom_pills", spawnCategory)
